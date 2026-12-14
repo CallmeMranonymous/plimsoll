@@ -56,8 +56,9 @@ payoff ratio  B / N        profit = B − N`}</pre>
           search finds the interior optimum. Tests check this against an exhaustive search and against step-by-step swaps.
         </p>
         <p>
-          The rating is the worst ratio over a grid of {P.kSteps} pump sizes from {P.kMin}× to {P.kMax}× and {P.q0Steps + 1} pre-position
+          The rating is the worst ratio at the default CLMM depth of {P.clmmDepthFactor}× over a grid of {P.kSteps} pump sizes from {P.kMin}× to {P.kMax}× and {P.q0Steps + 1} pre-position
           sizes, skipping any scenario that needs more than ${(P.budgetUsd / 1e6).toFixed(0)}M of capital.
+          The worst ratios at 0.25× and 1.0× depth are shown beside it and can be higher; they inform, but do not set, the rating.
           Above 1.0 is <strong>over</strong> the line; above {P.margin} is <strong>at</strong> the line (inside a 20% margin); otherwise <strong>below</strong>.
           Depositing and walking away with no pump at all scores the LTV itself, so the margin is meaningful for collateral
           with LTV below {P.margin}; every surveyed reserve is.

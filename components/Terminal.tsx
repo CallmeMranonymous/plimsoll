@@ -114,13 +114,13 @@ function Ledger({ rows, current }: { rows: LedgerRow[]; current: string }) {
               </span>
               <RatioRule value={r.maxRatio} rating={r.rating} />
               <Glyph rating={r.rating} />
-              <span className="sr-only">{r.rating ? `${RATING_WORD[r.rating]}, worst ratio ${fmtRatio(r.maxRatio)}` : "no pool data"}</span>
+              <span className="sr-only">{r.rating ? `${RATING_WORD[r.rating]}, worst ratio ${fmtRatio(r.maxRatio)} at the default ${DEFAULT_PARAMS.clmmDepthFactor.toFixed(1)}× CLMM depth` : "no pool data"}</span>
             </Link>
           </li>
         ))}
       </ul>
       <p className="text-[11px] text-ink-2 mt-2 lg:mt-3 mb-0 leading-snug">Pool data: <CoinGeckoAttribution /></p>
-      <p className="hidden lg:block text-[11px] text-ink-2 mt-2 leading-snug">↑ ↓ to move, Enter to open. Ratio = borrow ÷ net capital lost, worst case at the on-chain cap.</p>
+      <p className="hidden lg:block text-[11px] text-ink-2 mt-2 leading-snug">↑ ↓ to move, Enter to open. Ratio = borrow ÷ net capital lost: the worst ratio at the on-chain cap, at the default {DEFAULT_PARAMS.clmmDepthFactor.toFixed(1)}× CLMM depth.</p>
     </nav>
   );
 }
@@ -211,7 +211,7 @@ function Survey({ market, pools }: { market: MarketRow; pools: Extract<PoolData,
           </span>
         </h1>
         <p aria-live="polite" className="text-[15px] sm:text-[16px] max-w-[70ch] mt-3 mb-0 leading-relaxed">
-          <Finding market={market} best={best} rating={shownRating} mode={mode} cap={cap} atOnChainCap={atOnChainCap} />
+          <Finding market={market} best={best} rating={shownRating} mode={mode} cap={cap} atOnChainCap={atOnChainCap} depth={depth} />
         </p>
       </header>
 
@@ -257,9 +257,10 @@ function Survey({ market, pools }: { market: MarketRow; pools: Extract<PoolData,
           <PayoffChart ks={live.ks} active={activeSweep.curve} other={live.drag ? (mode === "drag" ? live.guarded.curve : live.drag.curve) : null}
             activeLabel={mode === "drag" ? `TWAP drag: guard bypassed, pump held ×${params.sustainMultiplier} cost` : "Guarded spot: protocol rejects prices outside the TWAP band"}
             otherLabel={live.drag ? (mode === "drag" ? "Guarded spot" : "TWAP drag stress") : null}
-            guardK={mode === "guarded" ? gk : null} kMin={params.kMin} kMax={params.kMax} margin={params.margin} />
+            guardK={mode === "guarded" ? gk : null} kMin={params.kMin} kMax={params.kMax} margin={params.margin} depth={depth} />
           <p className="text-[12px] text-ink-2 mt-3 mb-0">
-            Depth scenarios at this cap: {full.clmmScenarios.map((c) => `${c.depth.toFixed(2)} → ${c.rating.toLowerCase()} (${fmtRatio(c.maxRatio)})`).join(" · ")}.
+            Headline figures use the selected {depth.toFixed(2)}× CLMM depth{depth === DEFAULT_PARAMS.clmmDepthFactor ? " (the default)" : `; the default is ${DEFAULT_PARAMS.clmmDepthFactor.toFixed(2)}×`}.
+            {" "}Worst ratio by depth at the on-chain cap: {full.clmmScenarios.map((c) => `${c.depth.toFixed(2)} → ${c.rating.toLowerCase()} (${fmtRatio(c.maxRatio)})`).join(" · ")}.
             {" "}{full.ratingStableAcrossDepth ? "The finding does not depend on the depth assumption." : "The finding changes with the depth assumption."}
           </p>
         </div>
@@ -272,14 +273,15 @@ function Survey({ market, pools }: { market: MarketRow; pools: Extract<PoolData,
   );
 }
 
-function Finding({ market, best, rating, mode, cap, atOnChainCap }: {
-  market: MarketRow; best: Scenario | null; rating: Rating; mode: Mode; cap: number; atOnChainCap: boolean;
+function Finding({ market, best, rating, mode, cap, atOnChainCap, depth }: {
+  market: MarketRow; best: Scenario | null; rating: Rating; mode: Mode; cap: number; atOnChainCap: boolean; depth: number;
 }) {
   const where = atOnChainCap ? "at its current cap" : `at a cap of ${tokens(cap)} ${market.symbol}`;
   const guard = market.twapGuardBps ? pct(market.twapGuardBps / 10_000) : null;
   if (!best) return <>No pump on {market.symbol}&rsquo;s pools fits inside the $5M capital budget, so no attack is feasible {where}.</>;
   if (best.borrow <= 0) return <>Nothing can be borrowed against {market.symbol} {where}{market.borrowableLiquidityUsd <= 0 ? ": no reserve in this market can lend right now" : ""}, so no attack pays.</>;
-  const core = `The worst attack ${where} spends ${usd(best.net)} net to borrow ${usd(best.borrow)} — a payoff ratio of ${fmtRatio(best.ratio)}.`;
+  const depthNote = depth === DEFAULT_PARAMS.clmmDepthFactor ? `the default ${depth.toFixed(2)}× CLMM depth` : `the chosen ${depth.toFixed(2)}× CLMM depth`;
+  const core = `At ${depthNote}, the worst attack ${where} spends ${usd(best.net)} net to borrow ${usd(best.borrow)} — a payoff ratio of ${fmtRatio(best.ratio)}.`;
   let why = "";
   if (best.bindingLimit === "liquidity") why = ` What holds it down is the borrow side: only ${usd(market.borrowableLiquidityUsd)} can be borrowed in this market right now.`;
   else if (mode === "guarded" && guard) why = ` Kamino rejects prices more than ${guard} from the TWAP, so a pump can lift the accepted price by at most ${pct(guardMaxPriceRatio(market.twapGuardBps) - 1, 0)}.`;

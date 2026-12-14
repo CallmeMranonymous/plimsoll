@@ -11,9 +11,9 @@ const PAD = { l: 40, r: 12, t: 16, b: 36 };
  * Payoff ratio (borrow / net capital) against pump size k on a log axis. Both curves are sampled on the
  * same k grid so switching between them morphs one path into the other.
  */
-export function PayoffChart({ ks, active, other, activeLabel, otherLabel, guardK, kMin, kMax, margin }: {
+export function PayoffChart({ ks, active, other, activeLabel, otherLabel, guardK, kMin, kMax, margin, depth }: {
   ks: number[]; active: (Scenario | null)[]; other: (Scenario | null)[] | null;
-  activeLabel: string; otherLabel: string | null; guardK: number | null; kMin: number; kMax: number; margin: number;
+  activeLabel: string; otherLabel: string | null; guardK: number | null; kMin: number; kMax: number; margin: number; depth: number;
 }) {
   const [hover, setHover] = useState<number | null>(null);
   // Draw at the container's real pixel width so text stays at its real size on every screen.
@@ -54,7 +54,7 @@ export function PayoffChart({ ks, active, other, activeLabel, otherLabel, guardK
   };
 
   const summary = bestIdx >= 0 && active[bestIdx]
-    ? `Worst case ${fmtRatio(active[bestIdx]!.ratio)} at a ${active[bestIdx]!.k.toFixed(2)}× pump. Threshold rules at ${margin} and 1.0.`
+    ? `Worst ratio at ${depth.toFixed(2)}× CLMM depth: ${fmtRatio(active[bestIdx]!.ratio)} at a ${active[bestIdx]!.k.toFixed(2)}× pump. Threshold rules at ${margin} and 1.0.`
     : "No attack fits within the capital budget at any pump size.";
 
   return (
@@ -98,7 +98,7 @@ export function PayoffChart({ ks, active, other, activeLabel, otherLabel, guardK
         {bestIdx >= 0 && active[bestIdx] && (
           <g>
             <circle cx={x(ks[bestIdx])} cy={y(active[bestIdx]!.ratio)} r="4" fill="var(--sheet)" stroke="var(--deep)" strokeWidth="1.5" />
-            <text x={x(ks[bestIdx]) + 8} y={y(active[bestIdx]!.ratio) - 8} className="num" fontSize="10" fill="var(--deep)">worst case {fmtRatio(active[bestIdx]!.ratio)}</text>
+            <text x={x(ks[bestIdx]) + (x(ks[bestIdx]) > W - 150 ? -8 : 8)} textAnchor={x(ks[bestIdx]) > W - 150 ? "end" : "start"} y={y(active[bestIdx]!.ratio) - 8} className="num" fontSize="10" fill="var(--deep)">worst at {depth.toFixed(2)}× depth: {fmtRatio(active[bestIdx]!.ratio)}</text>
           </g>
         )}
         {hover !== null && (
