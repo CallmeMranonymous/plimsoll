@@ -81,3 +81,10 @@ measured, so the worst case (fully DEX-driven) is assumed and labelled. CoinGeck
 pool, so concentrated liquidity is modelled at a depth share (0.25 / 0.5 / 1.0 shown). The TWAP-drag cost multiplier
 is an assumption. No transaction code or attack procedure is included. Any finding over the line goes to the
 protocol privately before publication.
+
+## What's next
+
+- **marginfi and Save.** The engine takes any market's loan-to-value, deposit cap, borrowable liquidity and price guard,
+  so a second protocol needs only a snapshot script and a verified parameter mapping. The marginfi mapping is drafted in
+  `research/MARGINFI_MAPPING.md`; it is not live because one oracle type (EMA-priced collateral) has no engine
+  equivalent yet and the captured parameters still need an independent check.
