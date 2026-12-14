@@ -96,6 +96,7 @@ payoff ratio  B / N        profit = B − N`}</pre>
         <Link href="/" className="underline underline-offset-2">Back to the terminal</Link>
         <span>Pool data: CoinGecko on-chain API. Market data: Kamino Lend reserve accounts.</span>
         <CoinGeckoAttribution />
+        <a href="https://github.com/CallmeMranonymous/plimsoll" target="_blank" rel="noreferrer" className="underline underline-offset-2">Source on GitHub</a>
       </footer>
     </div>
   );

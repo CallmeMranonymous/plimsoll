@@ -33,6 +33,7 @@ export function Terminal({ ledger, current, market, pools, snapshot }: {
         <Link href="/method" className="underline underline-offset-2">Method and assumptions</Link>
         <span>Pool data: CoinGecko on-chain API. Market data: Kamino Lend reserve accounts.</span>
         <CoinGeckoAttribution />
+        <a href="https://github.com/CallmeMranonymous/plimsoll" target="_blank" rel="noreferrer" className="underline underline-offset-2">Source on GitHub</a>
       </footer>
     </div>
   );
