@@ -63,7 +63,7 @@ function age(ms: number): string {
 
 function Masthead({ pools, snapshot }: { pools: PoolData; snapshot: { slot: number; capturedAt: string } }) {
   const now = useNow();
-  const fetched = new Date(pools.fetchedAt).getTime();
+  const fetched = pools.ok ? new Date(pools.fetchedAt).getTime() : NaN;
   const stale = now !== null && now - fetched > 10 * 60 * 1000;
   return (
     <header className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-ink py-3">
