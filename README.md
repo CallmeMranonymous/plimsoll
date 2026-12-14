@@ -30,11 +30,12 @@ hard-coded figure, no sample data and no AI in the product.
 
 ## Current finding (Kamino Lend, December 2026)
 
-All 11 surveyed collateral rows rate **below the line**. Two mechanisms hold them there, and the terminal shows which one binds:
+All 16 surveyed collateral rows rate **below the line**. Two mechanisms hold them there, and the terminal shows which one binds:
 
-- **The TWAP guard.** Kamino rejects any price more than 10–20% from its Pyth Lazer EMA, so a pump can lift the
-  accepted price by at most 11–25%. With LTVs of 20–50%, borrow ÷ net capital cannot exceed LTV × 1/(1−tol) ≈ 0.63.
-- **Thin borrow liquidity.** The long-tail markets currently have $0–$28K borrowable.
+- **The TWAP guard.** Kamino rejects any price more than 10–20% from its time-weighted average (the Pyth Lazer EMA, or
+  Scope's one-hour TWAP for HYPE and ZEC), so a pump can lift the accepted price by at most 11–25%. With LTVs of 20–55%,
+  borrow ÷ net capital cannot exceed LTV × 1/(1−tol) ≈ 0.63.
+- **Thin borrow liquidity.** The long-tail markets currently have $0–$91K borrowable.
 
 The **liquidity line under TWAP-drag stress** is the number to watch. For example, the Bonk Market crosses the
 margin at about $0.86M of borrowable liquidity if an attacker can drag the EMA (assumed ×3 pump cost). That is about 30× what it holds today.

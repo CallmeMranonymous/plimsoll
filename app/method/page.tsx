@@ -106,11 +106,16 @@ payoff ratio  B / N        profit = B − N
           <li>Market parameters: Kamino Lend reserve accounts read from Solana mainnet at one slot and decoded with
             Kamino&rsquo;s published SDK. Borrow capacity follows the program&rsquo;s own limit checks: available liquidity, reserve borrow
             limit, borrow limit outside elevation groups, utilisation limit and daily borrow cap.</li>
-          <li>Oracle: Kamino prices these reserves through Scope from Pyth Lazer, checked against a Pyth Lazer EMA. The EMA
-            (exponential moving average) is Pyth&rsquo;s own time-weighted price: recent prices count most and older ones fade out.
-            Kamino accepts a spot price only if it is within the reserve&rsquo;s guard (10–20% on these reserves) of that EMA, and this is
-            the TWAP guard modelled above. How far a Solana DEX pump moves the Pyth aggregate is not measured, so the worst case
-            (fully DEX-driven) is assumed.</li>
+          <li>Oracle: Kamino prices these reserves through Scope, in one of two set-ups (each market page names its own).
+            Most long-tail reserves use Pyth Lazer, checked against a Pyth Lazer EMA: the EMA (exponential moving average) is
+            Pyth&rsquo;s own time-weighted price, in which recent prices count most and older ones fade out. HYPE, ZEC and SOL use the
+            most recent of several price sources, checked against a time-weighted average (Scope&rsquo;s one-hour TWAP for HYPE and
+            ZEC, the Pyth Lazer EMA for SOL). Either way, Kamino accepts a spot price only if it is within the reserve&rsquo;s guard
+            (10–20% on these reserves) of that average, and this is the TWAP guard modelled above. How far a Solana DEX pump
+            moves these prices is not measured, so the worst case (fully DEX-driven) is assumed.</li>
+          <li>Coverage: crypto collateral whose price can plausibly follow Solana DEX trading. Tokenised stocks and other
+            real-world assets, stablecoins, yield tokens and liquid-staking tokens are left out: their prices come from
+            off-chain markets, net asset values or stake rates, so a pool pump is not the relevant risk.</li>
         </ul>
 
         <h2 className="label mt-10">7 · What this is not</h2>

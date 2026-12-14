@@ -18,7 +18,8 @@ const SCOPE_MAPPINGS: Record<string, string> = {
 };
 const U64_MAX = 18446744073709551615n;
 
-// Collateral assets to cover: one row per (market, token). SOL is the control case.
+// Collateral assets to cover: one row per (market, token). SOL is the control case. Only crypto collateral whose
+// oracle can plausibly follow Solana DEX prices is listed; tokenised stocks, RWAs, stables and LSTs are left out.
 const TARGETS: { market: string; marketName: string; symbol: string }[] = [
   { market: "7u3HeHxYDLhnCoErrtycNokbQYbWGzLs6JSDqGAv5PfF", marketName: "Main Market", symbol: "SOL" },
   { market: "7WQeTuLsFrZsgnHW7ddFdNfhfJAViqH4mvcFZPQ5zuQ9", marketName: "Bonk Market", symbol: "BONK" },
@@ -31,6 +32,11 @@ const TARGETS: { market: string; marketName: string; symbol: string }[] = [
   { market: "ByYiZxp8QrdN9qbdtaAiePN8AAr3qvTPppNJDpf5DVJ5", marketName: "Altcoins Market", symbol: "POPCAT" },
   { market: "ByYiZxp8QrdN9qbdtaAiePN8AAr3qvTPppNJDpf5DVJ5", marketName: "Altcoins Market", symbol: "PENGU" },
   { market: "ByYiZxp8QrdN9qbdtaAiePN8AAr3qvTPppNJDpf5DVJ5", marketName: "Altcoins Market", symbol: "JUP" },
+  { market: "ByYiZxp8QrdN9qbdtaAiePN8AAr3qvTPppNJDpf5DVJ5", marketName: "Altcoins Market", symbol: "JTO" },
+  { market: "ByYiZxp8QrdN9qbdtaAiePN8AAr3qvTPppNJDpf5DVJ5", marketName: "Altcoins Market", symbol: "PYTH" },
+  { market: "ByYiZxp8QrdN9qbdtaAiePN8AAr3qvTPppNJDpf5DVJ5", marketName: "Altcoins Market", symbol: "W" },
+  { market: "FteaGMVCLDF4eonrTiQkRQ5kby5ohwCfaMD2mNiPkZL7", marketName: "HYPE Market", symbol: "HYPE" },
+  { market: "GBJ3bzUiMfwC9ugaF3MM68EXMDyTUb5UryRRAcVjEowd", marketName: "ZEC Market", symbol: "ZEC" },
 ];
 
 async function rpc(method: string, params: unknown[]) {
@@ -126,6 +132,8 @@ async function main() {
     const supplied = tokens(big(r.liquidity.totalAvailableAmount), dec) + sf(r.liquidity.borrowedAmountSf) / 10 ** dec;
     const ti = c.tokenInfo;
     const lm = markets.get(t.market)!;
+    const priceOracle = oracleName(ti.scopeConfiguration.priceFeed, ti.scopeConfiguration.priceChain);
+    const twapOracle = oracleName(ti.scopeConfiguration.priceFeed, ti.scopeConfiguration.twapChain);
 
     // Borrow side. Outside elevation groups: any other reserve in the market. Inside a group: only the
     // group's debt reserve, capped by this collateral's per-group limit.
@@ -166,9 +174,11 @@ async function main() {
       borrowPath: useGroup ? `elevation group ${bestGroup.group}` : "standard",
       borrowSide: useGroup ? [] : topDebt.map((x) => ({ symbol: x.symbol, usd: Math.round(x.usd), limit: x.limit })),
       oracleType: "twap",
-      oracleSource: `Scope: ${oracleName(ti.scopeConfiguration.priceFeed, ti.scopeConfiguration.priceChain)}; TWAP check: ${oracleName(ti.scopeConfiguration.priceFeed, ti.scopeConfiguration.twapChain)}`,
+      oracleSource: `Scope: ${priceOracle}; TWAP check: ${twapOracle}`,
       oracleSensitivity: null,
-      oracleSensitivityNote: "Pyth aggregates publisher prices across venues; how far a Solana DEX pump moves it is not measured, so the worst case (fully DEX-driven) is assumed.",
+      oracleSensitivityNote: priceOracle === "PythLazer"
+        ? "Pyth aggregates publisher prices across venues; how far a Solana DEX pump moves it is not measured, so the worst case (fully DEX-driven) is assumed."
+        : "Scope takes the most recent of several price sources; how far a Solana DEX pump moves them is not measured, so the worst case (fully DEX-driven) is assumed.",
       twapGuardBps: Number(ti.maxTwapDivergenceBps.toString()) || null,
       priceUsdOnchain: sf(r.liquidity.marketPriceSf),
       sourceUrl: `https://solscan.io/account/${entry.reserve}`,
