@@ -16,17 +16,17 @@ export function Terminal({ ledger, current, market, pools, snapshot }: {
   ledger: LedgerRow[]; current: string; market: MarketRow; pools: PoolData; snapshot: { slot: number; capturedAt: string };
 }) {
   return (
-    <div className="mx-auto max-w-[1440px] px-6">
+    <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
       <Masthead pools={pools} snapshot={snapshot} />
-      <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-x-8">
+      <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[280px_minmax(0,1fr)] gap-x-8">
         <Ledger rows={ledger} current={current} />
-        <main className="min-w-0 py-6">
+        <main className="min-w-0 py-5 lg:py-6">
           {pools.ok
             ? <Survey key={current} market={market} pools={pools} />
             : <PoolsError market={market} pools={pools} />}
         </main>
       </div>
-      <footer className="border-t border-rule py-6 text-[12px] text-ink-2 flex flex-wrap gap-x-6 gap-y-2">
+      <footer className="border-t border-rule py-6 text-[12px] leading-relaxed text-ink-2 flex flex-wrap gap-x-6 gap-y-2">
         <span>Plimsoll estimates whether current Solana collateral market parameters make a Mango-style price-manipulation attack economically profitable.</span>
         <Link href="/method" className="underline underline-offset-2">Method and assumptions</Link>
         <span>Pool data: CoinGecko on-chain API. Market data: Kamino Lend reserve accounts.</span>
@@ -64,8 +64,8 @@ function Masthead({ pools, snapshot }: { pools: PoolData; snapshot: { slot: numb
         <span className="text-[13px] font-semibold tracking-[0.2em]">PLIMSOLL</span>
       </Link>
       <span className="num text-[12px] text-ink-2">Survey No. {snapshot.slot.toLocaleString("en-US")}</span>
-      <span className="text-[12px] text-ink-2">Solana collateral · Kamino Lend</span>
-      <span className="ml-auto flex flex-wrap gap-x-6 text-[12px]">
+      <span className="hidden md:inline text-[12px] text-ink-2">Solana collateral · Kamino Lend</span>
+      <span className="w-full sm:w-auto sm:ml-auto flex flex-wrap gap-x-6 gap-y-1 text-[12px]">
         <span>
           <span className="label mr-2">Pools</span>
           {!pools.ok ? <span className="text-over">unavailable</span>
@@ -81,21 +81,28 @@ function Masthead({ pools, snapshot }: { pools: PoolData; snapshot: { slot: numb
 
 function Ledger({ rows, current }: { rows: LedgerRow[]; current: string }) {
   const listRef = useRef<HTMLUListElement>(null);
+  // In the horizontal (small-screen) ledger, bring the open asset into view.
+  useEffect(() => {
+    const ul = listRef.current, cur = ul?.querySelector<HTMLElement>("[aria-current=page]");
+    if (ul && cur && ul.scrollWidth > ul.clientWidth) ul.scrollLeft = cur.parentElement!.offsetLeft - 16;
+  }, [current]);
   const onKey = (e: React.KeyboardEvent) => {
-    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const fwd = e.key === "ArrowDown" || e.key === "ArrowRight", back = e.key === "ArrowUp" || e.key === "ArrowLeft";
+    if (!fwd && !back) return;
     const links = Array.from(listRef.current?.querySelectorAll("a") ?? []);
     const i = links.indexOf(document.activeElement as HTMLAnchorElement);
-    const next = links[Math.max(0, Math.min(links.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))];
+    const next = links[Math.max(0, Math.min(links.length - 1, i + (fwd ? 1 : -1)))];
     if (next) { e.preventDefault(); next.focus(); }
   };
   return (
-    <nav aria-label="Asset ledger" className="lg:border-r border-rule py-6 lg:pr-4">
-      <div className="label mb-3 flex justify-between"><span>Ledger</span><span>ratio</span></div>
-      <ul ref={listRef} onKeyDown={onKey} className="m-0 p-0 list-none">
+    <nav aria-label="Asset ledger" className="border-b lg:border-b-0 lg:border-r border-rule pt-4 pb-3 lg:py-6 lg:pr-4 min-w-0">
+      <div className="label mb-2 lg:mb-3 flex justify-between"><span>Ledger <span className="lg:hidden normal-case tracking-normal font-normal text-ink-3">· swipe →</span></span><span className="hidden lg:inline">ratio</span></div>
+      <ul ref={listRef} onKeyDown={onKey}
+        className="m-0 p-0 list-none flex lg:block overflow-x-auto lg:overflow-visible snap-x -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 border-t border-rule lg:border-t-0">
         {rows.map((r) => (
-          <li key={r.slug}>
+          <li key={r.slug} className="shrink-0 snap-start w-[184px] lg:w-auto border-r lg:border-r-0 border-rule">
             <Link href={`/a/${r.slug}`} aria-current={r.slug === current ? "page" : undefined}
-              className="ledger-row grid grid-cols-[1fr_60px_14px] items-center gap-3 py-2 pl-3 pr-1 no-underline border-b border-rule">
+              className="ledger-row relative grid grid-cols-[1fr_60px_14px] items-center gap-3 py-2 pl-3 pr-2 lg:pr-1 no-underline border-b border-rule">
               <span className="min-w-0">
                 <span className="block text-[14px] font-medium leading-tight">{r.symbol}</span>
                 <span className="block text-[11px] text-ink-2 truncate">{r.market}</span>
@@ -107,7 +114,7 @@ function Ledger({ rows, current }: { rows: LedgerRow[]; current: string }) {
           </li>
         ))}
       </ul>
-      <p className="text-[11px] text-ink-2 mt-3 leading-snug">↑ ↓ to move, Enter to open. Ratio = borrow ÷ net capital lost, worst case at the on-chain cap.</p>
+      <p className="hidden lg:block text-[11px] text-ink-2 mt-3 leading-snug">↑ ↓ to move, Enter to open. Ratio = borrow ÷ net capital lost, worst case at the on-chain cap.</p>
     </nav>
   );
 }
@@ -172,19 +179,19 @@ function Survey({ market, pools }: { market: MarketRow; pools: Extract<PoolData,
   return (
     <article className="fade-in">
       <header>
-        <p className="label m-0">{market.protocol} · {market.market} · reserve <a className="num underline underline-offset-2" href={market.sourceUrl} target="_blank" rel="noreferrer">{shortAddr(market.reserve)}</a></p>
-        <h1 className="serif text-[44px] leading-[1.1] mt-2 mb-0 flex items-center gap-4">
+        <p className="label m-0 leading-relaxed">{market.protocol} · {market.market} · reserve <a className="num underline underline-offset-2" href={market.sourceUrl} target="_blank" rel="noreferrer">{shortAddr(market.reserve)}</a></p>
+        <h1 className="serif text-[36px] sm:text-[44px] leading-[1.1] mt-2 mb-0 flex flex-wrap items-center gap-x-4 gap-y-1">
           {market.symbol}
           <span className="flex items-center gap-2 text-[15px] font-sans font-semibold tracking-normal" style={{ color }}>
             <Glyph rating={shownRating} size={14} /> {RATING_WORD[shownRating]}
           </span>
         </h1>
-        <p aria-live="polite" className="text-[16px] max-w-[70ch] mt-3 mb-0 leading-relaxed">
+        <p aria-live="polite" className="text-[15px] sm:text-[16px] max-w-[70ch] mt-3 mb-0 leading-relaxed">
           <Finding market={market} best={best} rating={shownRating} mode={mode} cap={cap} atOnChainCap={atOnChainCap} />
         </p>
       </header>
 
-      <dl className="grid grid-cols-2 md:grid-cols-5 border-y border-ink mt-6 mb-0">
+      <dl className="grid grid-cols-2 md:grid-cols-5 border-y border-ink mt-6 mb-0 [&>div:last-child]:col-span-2 md:[&>div:last-child]:col-span-1">
         <Figure label="Net capital lost" foot="a" value={best?.net ?? null} format={usd} color={color} />
         <Figure label="Potential borrow" value={best?.borrow ?? null} format={usd} color={color} />
         <Figure label="Max profit" value={best?.profit ?? null} format={usd} color={color} />
@@ -192,8 +199,8 @@ function Survey({ market, pools }: { market: MarketRow; pools: Extract<PoolData,
         <Figure label="Payoff ratio" value={best?.ratio ?? null} format={fmtRatio} color={color} last />
       </dl>
 
-      <section className="grid grid-cols-1 xl:grid-cols-[300px_1fr] gap-8 mt-8">
-        <div>
+      <section className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(240px,300px)_minmax(0,1fr)] gap-8 mt-8">
+        <div className="max-w-[360px] w-full md:max-w-none">
           <h2 className="label m-0 mb-3">The Plimsoll line</h2>
           <Hull symbol={market.symbol} cap={cap} capNow={capNow} deposits={market.currentDepositsTokens}
             loadLine={full.loadLineTokens} loadLineBounded={full.loadLineBounded} sliderMax={sliderMax} onCap={setCap} />
@@ -259,9 +266,9 @@ function Figure({ label, value, format, color, foot, last }: {
   label: string; value: number | null; format: (x: number | null) => string; color: string; foot?: string; last?: boolean;
 }) {
   return (
-    <div className={`py-4 pr-4 ${last ? "" : "md:border-r border-rule"} md:pl-4 first:pl-0`}>
+    <div className={`py-3 md:py-4 pr-3 md:pr-4 border-b md:border-b-0 border-rule ${last ? "border-b-0" : "md:border-r"} md:pl-4 md:first:pl-0 odd:pr-3 even:pl-3 md:even:pl-4 min-w-0`}>
       <dt className="label">{label}{foot && <sup className="ml-0.5 normal-case">{foot}</sup>}</dt>
-      <dd className="m-0 mt-1 text-[22px]"><Num value={value} format={format} flash={color} /></dd>
+      <dd className="m-0 mt-1 text-[20px] sm:text-[22px] truncate"><Num value={value} format={format} flash={color} /></dd>
     </div>
   );
 }
@@ -302,8 +309,8 @@ function Inputs({ market, pools }: { market: MarketRow; pools: Extract<PoolData,
       <h2 className="label m-0 mb-2">Market inputs</h2>
       <dl className="m-0 border-t border-ink">
         {rows.map(([k, v]) => (
-          <div key={k} className="grid grid-cols-[180px_1fr] gap-4 py-2 border-b border-rule text-[13px]">
-            <dt className="text-ink-2">{k}</dt><dd className="m-0 min-w-0">{v}</dd>
+          <div key={k} className="grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-x-4 gap-y-0.5 py-2 border-b border-rule text-[13px]">
+            <dt className="text-ink-2">{k}</dt><dd className="m-0 min-w-0 break-words">{v}</dd>
           </div>
         ))}
       </dl>
@@ -325,7 +332,8 @@ function PoolsTable({ pools }: { pools: Extract<PoolData, { ok: true }> }) {
       <p className="text-[12px] text-ink-2 mt-0">
         Reserves by type: <span className="num">cpmm {usd(total("cpmm"))} · clmm {usd(total("clmm"))} · curve {usd(total("curve"))} · excluded {usd(total("excluded"))}</span>
       </p>
-      <table className="w-full text-[13px] border-collapse">
+      <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+      <table className="w-full min-w-[560px] text-[13px] border-collapse">
         <thead><tr className="border-y border-ink text-left">
           <th className="label py-2 font-semibold">Pool</th><th className="label font-semibold">DEX</th><th className="label font-semibold">Type</th>
           <th className="label font-semibold text-right">Reserve</th><th className="label font-semibold text-right">Fee</th><th className="label font-semibold text-right">Fee source</th>
@@ -340,6 +348,7 @@ function PoolsTable({ pools }: { pools: Extract<PoolData, { ok: true }> }) {
           ))}
         </tbody>
       </table>
+      </div>
       {sorted.length > 10 && (
         <button type="button" onClick={() => setAll(!all)} className="mt-2 text-[12px] underline underline-offset-2 text-ink-2 hover:text-ink">
           {all ? "Show top 10" : `Show all ${sorted.length}`}

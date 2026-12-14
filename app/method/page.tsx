@@ -8,13 +8,13 @@ const P = DEFAULT_PARAMS;
 
 export default function Method() {
   return (
-    <div className="mx-auto max-w-[1440px] px-6">
+    <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
       <header className="flex items-baseline gap-6 border-b border-ink py-3">
         <Link href="/" className="text-[13px] font-semibold tracking-[0.2em] no-underline">PLIMSOLL</Link>
         <span className="text-[12px] text-ink-2">Method and assumptions</span>
       </header>
-      <article className="max-w-[72ch] py-10 text-[15px] leading-relaxed">
-        <h1 className="serif text-[40px] leading-tight m-0">How a load line is surveyed</h1>
+      <article className="max-w-[72ch] py-8 sm:py-10 text-[15px] leading-relaxed">
+        <h1 className="serif text-[32px] sm:text-[40px] leading-tight m-0">How a load line is surveyed</h1>
         <p className="text-ink-2 mt-3">
           Plimsoll estimates whether current Solana collateral market parameters make a Mango-style price-manipulation
           attack economically profitable. It does not predict attacks, and it publishes no procedure for one.

@@ -14,7 +14,7 @@ export async function View({ slug }: { slug: string }) {
 
 export function Loading() {
   return (
-    <div className="mx-auto max-w-[1440px] px-6">
+    <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
       <header className="border-b border-ink py-3 text-[13px] font-semibold tracking-[0.2em]">PLIMSOLL</header>
       <p className="py-10 text-ink-2">Surveying pools on CoinGecko… <span className="num">—</span></p>
     </div>

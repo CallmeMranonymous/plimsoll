@@ -36,14 +36,14 @@ export function Hull({ symbol, cap, capNow, deposits, loadLine, loadLineBounded,
         <path d={hull} fill="none" stroke="var(--deep)" strokeWidth="1.5" />
         {/* current on-chain cap tick */}
         <line x1="270" x2="284" y1={yOf(capNow)} y2={yOf(capNow)} stroke="var(--ink)" />
-        <text x="286" y={yOf(capNow) + 3} fontSize="9" className="num" fill="var(--ink-2)">cap</text>
+        <text x="286" y={yOf(capNow) + 3} fontSize="11" className="num" fill="var(--ink-2)">cap</text>
         <line x1="16" x2="30" y1={yOf(deposits)} y2={yOf(deposits)} stroke="var(--ink-2)" />
-        <text x="14" y={yOf(deposits) + 3} fontSize="9" textAnchor="end" className="num" fill="var(--ink-2)">dep</text>
+        <text x="14" y={yOf(deposits) + 3} fontSize="11" textAnchor="end" className="num" fill="var(--ink-2)">dep</text>
         {/* load line: the Plimsoll mark */}
         <g>
           <line x1="20" x2="280" y1={lineY} y2={lineY} stroke="var(--loadline)" strokeWidth="2" />
           <circle cx="150" cy={lineY} r="9" fill="none" stroke="var(--loadline)" strokeWidth="1.5" />
-          <text x="150" y={lineY - 14} textAnchor="middle" fontSize="10" className="num" fill="var(--loadline)">
+          <text x="150" y={lineY - 14} textAnchor="middle" fontSize="12" className="num" fill="var(--loadline)">
             LOAD LINE {loadLineBounded ? tokens(loadLine) : `> ${tokens(sliderMax)}`}
           </text>
         </g>
