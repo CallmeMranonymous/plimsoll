@@ -73,7 +73,7 @@ export type Rating = "OVER" | "AT" | "BELOW";
 export function kGrid(p: Params, extra: number[] = []): number[] {
   const a = Math.log(p.kMin), b = Math.log(p.kMax);
   const g = Array.from({ length: p.kSteps }, (_, i) => Math.exp(a + ((b - a) * i) / (p.kSteps - 1)));
-  for (const k of extra) if (k > 1 && k >= p.kMin && k <= p.kMax) g.push(k);
+  for (const k of extra) if (k > 1 && k >= p.kMin && k <= p.kMax && !g.includes(k)) g.push(k);
   return g.sort((x, y) => x - y);
 }
 
@@ -150,21 +150,38 @@ export function scenario(
   return { k, q0, deposited: D, leftover: L, oraclePrice: P1, borrow, sellBack: R, cost, net, profit: borrow - net, ratio, bindingLimit };
 }
 
+/**
+ * Pre-position sizes to test at pump size k. For fixed k, borrow and net capital are both piecewise
+ * linear in q0, so the ratio is maximised at an endpoint or a kink: where borrow hits the liquidity or
+ * borrow cap, where the deposit hits the cap headroom, or where spending hits the capital budget.
+ * Those points are added exactly; the even grid is kept for the curve. q0 = 0 is always first.
+ */
+export function q0Candidates(m: Market, pools: EffPool[], p0: number, headroom: number, k: number, sensitivity: number, params: Params): number[] {
+  const out: number[] = [];
+  for (let j = 0; j <= params.q0Steps; j++) out.push((headroom * j) / params.q0Steps);
+  const T = tokensBought(pools, k);
+  const P1 = oraclePrice(p0, k, sensitivity);
+  const limit = Math.min(m.borrowableLiquidityUsd, m.borrowCapUsd ?? Infinity);
+  if (m.ltv > 0 && P1 > 0 && Number.isFinite(limit)) out.push(limit / (m.ltv * P1) - T);
+  out.push(headroom - T);
+  out.push((params.budgetUsd - pumpSpend(pools, k)) / p0);
+  return out.filter((q, i) => i === 0 || (q > 0 && q <= headroom));
+}
+
 export interface Sweep { curve: (Scenario | null)[]; best: Scenario | null; noPrePosition: Scenario | null }
 
 /** Worst case over the (k, Q0) grid, skipping scenarios that need more capital than the budget. */
 export function sweep(
   m: Market, pools: EffPool[], p0: number, headroom: number, params: Params, sensitivity: number,
-  spendMultiplier = 1, guarded = true,
+  spendMultiplier = 1, guarded = true, extraK: number[] = [],
 ): Sweep {
   const curve: (Scenario | null)[] = [];
   let best: Scenario | null = null, noPre: Scenario | null = null;
   const guardRatio = guarded ? guardMaxPriceRatio(m.twapGuardBps) : Infinity;
   const gk = guarded ? guardK(m.twapGuardBps, sensitivity) : null;
-  for (const k of kGrid(params, gk ? [gk] : [])) {
+  for (const k of kGrid(params, [...(gk ? [gk] : []), ...extraK])) {
     let top: Scenario | null = null;
-    for (let j = 0; j <= params.q0Steps; j++) {
-      const q0 = (headroom * j) / params.q0Steps;
+    for (const [j, q0] of q0Candidates(m, pools, p0, headroom, k, sensitivity, params).entries()) {
       const sc = scenario(m, pools, p0, headroom, k, q0, sensitivity, spendMultiplier, guardRatio);
       if (sc.cost > params.budgetUsd) continue;
       if (j === 0 && (!noPre || sc.ratio > noPre.ratio)) noPre = sc;
@@ -223,6 +240,8 @@ export interface Assessment {
   spot: Sweep;
   twapStress: Sweep | null;
   loadLineTokens: number;
+  /** false when every cap up to the searched maximum is safe; loadLineTokens is then a lower bound. */
+  loadLineBounded: boolean;
   capIsLever: boolean;
   liquidityLineUsd: number | null;
   /** Same, under the TWAP-drag stress (guard bypassed, sustain multiplier applied). */
@@ -244,7 +263,10 @@ export function assess(m: Market, rawPools: Pool[], p0: number, params: Params =
   const twapStress = m.oracleType === "twap" || m.twapGuardBps !== null
     ? sweep(m, pools, p0, headroom, params, s, params.sustainMultiplier, false) : null;
   const rating = rate(spot.best?.ratio ?? null, params.margin);
-  const line = loadLine(m, pools, p0, params, s, Math.max(headroom, m.depositCapTokens));
+  // Search caps up to 2x the current cap (the range the UI slider covers).
+  const maxHeadroom = Math.max(headroom, 2 * m.depositCapTokens - m.currentDepositsTokens);
+  const line = loadLine(m, pools, p0, params, s, maxHeadroom);
+  const loadLineBounded = line < m.currentDepositsTokens + maxHeadroom;
   const capIsLever = spot.best ? spot.best.bindingLimit === "ltv" : true;
   const liqLine = liquidityLine(m, pools, p0, params, s);
   const stressLiqLine = twapStress ? liquidityLine(m, pools, p0, params, s, 1e10, params.sustainMultiplier, false) : null;
@@ -253,7 +275,7 @@ export function assess(m: Market, rawPools: Pool[], p0: number, params: Params =
     return { depth, maxRatio: r, rating: rate(r, params.margin) };
   });
   return {
-    rating, sensitivity: s, sensitivityAssumed, spot, twapStress, loadLineTokens: line, capIsLever, liquidityLineUsd: liqLine, twapStressLiquidityLineUsd: stressLiqLine,
+    rating, sensitivity: s, sensitivityAssumed, spot, twapStress, loadLineTokens: line, loadLineBounded, capIsLever, liquidityLineUsd: liqLine, twapStressLiquidityLineUsd: stressLiqLine,
     clmmScenarios, ratingStableAcrossDepth: clmmScenarios.every((c) => c.rating === rating),
     poolsUsed: pools.length, poolsExcluded: rawPools.length - pools.length,
   };

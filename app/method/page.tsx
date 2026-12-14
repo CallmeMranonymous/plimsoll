@@ -1,0 +1,87 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { DEFAULT_PARAMS } from "@/lib/engine/model";
+
+export const metadata: Metadata = { title: "Method — Plimsoll" };
+
+const P = DEFAULT_PARAMS;
+
+export default function Method() {
+  return (
+    <div className="mx-auto max-w-[1440px] px-6">
+      <header className="flex items-baseline gap-6 border-b border-ink py-3">
+        <Link href="/" className="text-[13px] font-semibold tracking-[0.2em] no-underline">PLIMSOLL</Link>
+        <span className="text-[12px] text-ink-2">Method and assumptions</span>
+      </header>
+      <article className="max-w-[72ch] py-10 text-[15px] leading-relaxed">
+        <h1 className="serif text-[40px] leading-tight m-0">How a load line is surveyed</h1>
+        <p className="text-ink-2 mt-3">
+          Plimsoll estimates whether current Solana collateral market parameters make a Mango-style price-manipulation
+          attack economically profitable. It does not predict attacks, and it publishes no procedure for one.
+        </p>
+
+        <h2 className="label mt-10">1 · The attack being priced</h2>
+        <p>
+          An attacker holds or buys collateral, pushes its price up in the DEX pools the oracle watches, deposits it,
+          borrows other assets against the inflated value, and walks away. The question is whether what can be borrowed
+          exceeds the capital burned to do it.
+        </p>
+
+        <h2 className="label mt-10">2 · Pool maths</h2>
+        <p>Each pool is treated as constant product. CoinGecko reports one combined USD reserve per pool, split evenly:</p>
+        <pre className="num text-[13px] bg-sheet border border-rule p-4 overflow-x-auto">{`y = reserve_usd / 2      x = y / P0
+pump to k·P0:   spend  S(k) = y(√k − 1) / (1 − fee)
+                bought T(k) = x(1 − 1/√k)
+after the pump: x' = x/√k,  y' = y·√k
+sell-back of L leftover tokens, split across pools by x':
+                R = Σ y'·l(1−fee) / (x' + l(1−fee))`}</pre>
+        <p>
+          Concentrated-liquidity pools are counted at a depth share of {P.clmmDepthFactor} for the rating, with 0.25 and
+          1.0 shown beside it. Bonding curves and DEXes whose curve is unknown are excluded.
+        </p>
+
+        <h2 className="label mt-10">3 · Oracle and borrow</h2>
+        <pre className="num text-[13px] bg-sheet border border-rule p-4 overflow-x-auto">{`oracle price  P1 = P0 · (1 + s·(k − 1))     s = oracle sensitivity, unknown → 1
+TWAP guard    rejected if |P1 − TWAP| ≥ tol·P1  →  P1/P0 < 1/(1 − tol)
+deposited     D  = min(Q0 + T, cap headroom)
+borrow        B  = min(LTV·D·P1, borrowable liquidity)
+net capital   N  = Q0·P0 + S − R
+payoff ratio  B / N        profit = B − N`}</pre>
+        <p>
+          The rating is the worst ratio over a grid of {P.kSteps} pump sizes from {P.kMin}× to {P.kMax}× and {P.q0Steps + 1} pre-position
+          sizes, skipping any scenario that needs more than ${(P.budgetUsd / 1e6).toFixed(0)}M of capital.
+          Above 1.0 is <strong>over</strong> the line; above {P.margin} is <strong>at</strong> the line (inside a 20% margin); otherwise <strong>below</strong>.
+        </p>
+
+        <h2 className="label mt-10">4 · Lines</h2>
+        <p>
+          <strong>Load line</strong>: the largest deposit cap at which every scenario stays at or below {P.margin}.
+          <br /><strong>Liquidity line</strong>: the borrowable liquidity above which the current cap stops being safe.
+        </p>
+
+        <h2 className="label mt-10">5 · TWAP-drag stress</h2>
+        <p>
+          A guard compares the spot price with a time-weighted average. Holding a pump long enough drags the average with it.
+          The stress removes the guard and multiplies the pump spend by {P.sustainMultiplier}. That multiplier is an assumption,
+          not a measurement, and the stress is shown beside the rating, never in place of it.
+        </p>
+
+        <h2 className="label mt-10">6 · Data</h2>
+        <ul className="pl-5">
+          <li>Pools and prices: CoinGecko on-chain API (token pools, pool fees), cached for about a minute.</li>
+          <li>Market parameters: Kamino Lend reserve accounts read from Solana mainnet at one slot and decoded with
+            Kamino&rsquo;s published SDK. Borrow capacity follows the program&rsquo;s own limit checks: available liquidity, reserve borrow
+            limit, borrow limit outside elevation groups, utilisation limit and daily borrow cap.</li>
+          <li>Oracle: Kamino prices these reserves through Scope from Pyth Lazer, checked against a Pyth Lazer EMA. How far a Solana
+            DEX pump moves that aggregate is not measured, so the worst case (fully DEX-driven) is assumed.</li>
+        </ul>
+
+        <h2 className="label mt-10">7 · What this is not</h2>
+        <p>
+          Not a prediction, not an audit, and not advice. It ignores liquidation incentives, cross-collateral effects,
+          multi-block MEV and off-chain venues. Any finding over the line is reported privately to the protocol before it is published.
+        </p>
+      </article>
+    </div>
+  );
+}

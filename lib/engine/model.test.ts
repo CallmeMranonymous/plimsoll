@@ -162,3 +162,16 @@ describe("liquidity line", () => {
     expect(liquidityLine(market({ oracleSensitivity: 0 }), pools, 1, DEFAULT_PARAMS, 0)).toBeNull();
   });
 });
+
+describe("monotonic in the cap", () => {
+  it("raising the deposit cap never lowers the worst ratio", () => {
+    const pools = effectivePools([pool({ fee: 0.003, reserveUsd: 400_000 })], 1, 0.5);
+    const m = market({ ltv: 0.4, borrowableLiquidityUsd: 20_000, twapGuardBps: 1000 });
+    let prev = -1;
+    for (const h of [1e5, 3e5, 1e6, 3e6, 1e7, 3e7]) {
+      const r = sweep(m, pools, 1, h, DEFAULT_PARAMS, 1).best?.ratio ?? 0;
+      expect(r).toBeGreaterThanOrEqual(prev - 1e-9);
+      prev = r;
+    }
+  });
+});
