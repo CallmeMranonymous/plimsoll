@@ -43,6 +43,9 @@ describe("pool types", () => {
     const eff = effectivePools([pool(), pool({ type: "clmm" }), pool({ type: "excluded" })], 1, 0.25);
     expect(eff.map((p) => p.y)).toEqual([1_000_000, 250_000]);
   });
+  it("drops bonding-curve pools, as the method page states", () => {
+    expect(effectivePools([pool({ type: "curve" })], 1, 0.5)).toEqual([]);
+  });
 });
 
 describe("attack scenario", () => {

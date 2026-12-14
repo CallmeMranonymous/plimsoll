@@ -97,7 +97,9 @@ export function guardK(twapGuardBps: number | null, sensitivity: number): number
 /** Quote side = half of total reserves (exact for constant product at equilibrium). */
 export function effectivePools(pools: Pool[], p0: number, depth: number): EffPool[] {
   return pools
-    .filter((p) => p.type !== "excluded" && p.reserveUsd > 0)
+    // Bonding curves and unknown curves are left out: their depth cannot be priced as a pool, and leaving
+    // depth out makes a pump look cheaper (the conservative direction).
+    .filter((p) => (p.type === "cpmm" || p.type === "clmm") && p.reserveUsd > 0)
     .map((p) => {
       const y = (p.reserveUsd / 2) * (p.type === "clmm" ? depth : 1);
       return { y, x: y / p0, fee: p.fee };
