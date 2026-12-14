@@ -71,13 +71,20 @@ export async function getPools(mint: string): Promise<PoolData> {
   }
 }
 
+/** Reason shown when no attack scenario fits the capital budget (the budget is fixed at $5M in DEFAULT_PARAMS). */
+export const NO_FIT_REASON = "no attack fits the $5M budget";
+export type MissingReason = "pool data unavailable" | "no priceable pools" | typeof NO_FIT_REASON;
+
 export interface LedgerRow {
   slug: string;
   symbol: string;
   market: string;
   rating: Rating | null; // null = no rating; `missing` says why
-  /** Why there is no rating: the CoinGecko request failed, or none of the pools has a curve the model can price. */
-  missing: "pool data unavailable" | "no priceable pools" | null;
+  /**
+   * Why there is no ratio: the CoinGecko request failed or no pool can be priced (both: no rating either), or
+   * no attack scenario fits the capital budget (rated below the line, but there is no ratio to show).
+   */
+  missing: MissingReason | null;
   maxRatio: number | null;
   stressRatio: number | null;
 }
@@ -91,7 +98,7 @@ export function ledgerRow(m: MarketRow, p: PoolData): LedgerRow {
   const headroom = Math.max(0, m.depositCapTokens - m.currentDepositsTokens);
   const best = sweep(m, eff, p.priceUsd, headroom, DEFAULT_PARAMS, m.oracleSensitivity ?? 1).best;
   const finite = (x: number | undefined) => (x === undefined ? null : Number.isFinite(x) ? x : 1e9);
-  return { ...base, rating: rate(best?.ratio ?? null, DEFAULT_PARAMS.margin), missing: null, maxRatio: finite(best?.ratio) };
+  return { ...base, rating: rate(best?.ratio ?? null, DEFAULT_PARAMS.margin), missing: best ? null : NO_FIT_REASON, maxRatio: finite(best?.ratio) };
 }
 
 /** One line per market for the ledger. */

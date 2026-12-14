@@ -9,7 +9,8 @@ vi.mock("next/server", () => ({ connection: () => connection() }));
 const fetchTokenPools = vi.fn();
 vi.mock("@/lib/coingecko/client", () => ({ fetchTokenPools: (...a: unknown[]) => fetchTokenPools(...a) }));
 
-const { getPools, getLedger, SNAPSHOT } = await import("./data");
+const { getPools, getLedger, ledgerRow, NO_FIT_REASON, SNAPSHOT } = await import("./data");
+const { DEFAULT_PARAMS } = await import("./engine/model");
 
 const good = (mint: string) => ({
   mint, priceUsd: 1, fetchedAt: "2026-12-14T00:00:00.000Z", pagesRead: 1,
@@ -55,6 +56,22 @@ describe("ledger", () => {
     expect(rows).toHaveLength(SNAPSHOT.markets.length);
     expect(rows.every((r) => r.rating === null && r.missing === "pool data unavailable")).toBe(true);
     expect(poolsFetchedAt).toBeNull();
+  });
+
+  it("keeps the rating but gives a reason when no attack fits the capital budget", () => {
+    // One pool so deep that even the smallest pump on the grid costs far more than the budget.
+    const m = SNAPSHOT.markets.find((x) => x.symbol === "SOL")!;
+    const deep = { ...good(m.mint), pools: [{ ...good(m.mint).pools[0], reserveUsd: 1e12 }] };
+    const row = ledgerRow(m, { ok: true, ...deep } as Parameters<typeof ledgerRow>[1]);
+    expect(row).toMatchObject({ rating: "BELOW", maxRatio: null, missing: NO_FIT_REASON });
+    expect(NO_FIT_REASON).toContain(`$${DEFAULT_PARAMS.budgetUsd / 1e6}M`);
+  });
+
+  it("gives no reason when a ratio exists", () => {
+    const m = SNAPSHOT.markets.find((x) => x.symbol === "JTO")!;
+    const row = ledgerRow(m, { ok: true, ...good(m.mint), pools: [{ ...good(m.mint).pools[0], reserveUsd: 1e5 }] } as Parameters<typeof ledgerRow>[1]);
+    expect(row.missing).toBeNull();
+    expect(row.maxRatio).not.toBeNull();
   });
 
   it("marks a market with only unmodelled pools 'no priceable pools'", async () => {

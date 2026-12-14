@@ -118,7 +118,9 @@ function Ledger({ rows, current }: { rows: LedgerRow[]; current: string }) {
               <RatioRule value={r.maxRatio} rating={r.rating} />
               <Glyph rating={r.rating} />
               {r.missing && <span aria-hidden className="col-span-3 -mt-2 text-[11px] leading-tight text-ink-2 italic">{r.missing}</span>}
-              <span className="sr-only">{r.rating ? `${RATING_WORD[r.rating]}, worst ratio ${fmtRatio(r.maxRatio)} at the default ${DEFAULT_PARAMS.clmmDepthFactor.toFixed(1)}× CLMM depth` : `no rating: ${r.missing ?? "no pool data"}`}</span>
+              <span className="sr-only">{r.rating
+                ? `${RATING_WORD[r.rating]}, ${r.maxRatio === null && r.missing ? `no ratio: ${r.missing}` : `worst ratio ${fmtRatio(r.maxRatio)} at the default ${DEFAULT_PARAMS.clmmDepthFactor.toFixed(1)}× CLMM depth`}`
+                : `no rating: ${r.missing ?? "no pool data"}`}</span>
             </Link>
           </li>
         ))}
@@ -224,7 +226,8 @@ function Survey({ market, pools }: { market: MarketRow; pools: Extract<PoolData,
         <Figure label="Potential borrow" value={best?.borrow ?? null} format={usd} color={color} />
         <Figure label="Max profit" value={best?.profit ?? null} format={usd} color={color} />
         <Figure label="Pump needed" foot={mode === "drag" ? "c" : undefined} value={best?.k ?? null} format={(x) => (x === null || !Number.isFinite(x) ? "—" : `${x.toFixed(2)}×`)} color={color} />
-        <Figure label="Payoff ratio" value={best?.ratio ?? null} format={fmtRatio} color={color} last />
+        <Figure label="Payoff ratio" value={best?.ratio ?? null} format={fmtRatio} color={color} last
+          empty={`No attack fits the $${(params.budgetUsd / 1e6).toFixed(0)}M budget`} />
       </dl>
 
       <section className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(240px,300px)_minmax(0,1fr)] gap-8 mt-8">
@@ -293,13 +296,17 @@ function Finding({ market, best, rating, mode, cap, atOnChainCap, depth }: {
   return <>{mode === "drag" ? "Under the TWAP-drag stress: " : ""}{core}{why}{verdict}</>;
 }
 
-function Figure({ label, value, format, color, foot, last }: {
+function Figure({ label, value, format, color, foot, last, empty }: {
   label: string; value: number | null; format: (x: number | null) => string; color: string; foot?: string; last?: boolean;
+  /** Shown instead of a bare dash when there is no value. */
+  empty?: string;
 }) {
   return (
     <div className={`py-3 md:py-4 pr-3 md:pr-4 border-b md:border-b-0 border-rule ${last ? "border-b-0" : "md:border-r"} md:pl-4 md:first:pl-0 odd:pr-3 even:pl-3 md:even:pl-4 min-w-0`}>
       <dt className="label">{label}{foot && <sup className="ml-0.5 normal-case">{foot}</sup>}</dt>
-      <dd className="m-0 mt-1 text-[20px] sm:text-[22px] truncate"><Num value={value} format={format} flash={color} /></dd>
+      {value === null && empty
+        ? <dd className="m-0 mt-1 text-[13px] leading-snug text-ink-2">{empty}</dd>
+        : <dd className="m-0 mt-1 text-[20px] sm:text-[22px] truncate"><Num value={value} format={format} flash={color} /></dd>}
     </div>
   );
 }
