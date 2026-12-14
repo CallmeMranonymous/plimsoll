@@ -16,11 +16,13 @@ For each collateral asset in a lending market it:
 
 1. Pulls every Solana DEX pool for the token from the **CoinGecko on-chain API** (`/onchain/networks/solana/tokens/{mint}/pools`,
    paginated, with fees from `/onchain/networks/solana/pools/multi/{addresses}`), and classifies each pool by curve type.
+   Bonding curves and DEXes with an unknown curve are left out, which makes a pump look cheaper (the conservative direction).
 2. Reads the market's parameters **from chain**: Kamino Lend reserve accounts at one slot (LTV, deposit limit, borrow
    limits, utilisation and daily caps on every debt reserve, elevation groups, Scope oracle chain and TWAP divergence guard).
 3. Prices the attack on a grid of pump sizes and pre-positions: pump cost through constant-product maths, collateral
    credit through the oracle (with the protocol's own TWAP guard), borrow capped by real liquidity, minus what leftover
-   tokens sell back for. The worst borrow ÷ net-capital ratio gives the finding: **over** (> 1), **at** (> 0.8) or **below**.
+   tokens sell back for. The worst borrow ÷ net-capital ratio at the default 0.5× concentrated-liquidity depth gives the
+   finding: **over** (> 1), **at** (> 0.8) or **below**. The 0.25× and 1.0× depths are shown beside it.
 4. Finds the load line and liquidity line by binary search, and shows a TWAP-drag stress beside (never instead of) the rating.
 
 Everything on screen is computed by the engine in `lib/engine/model.ts` from those two sources. There is no
@@ -35,7 +37,9 @@ All 11 surveyed collateral rows rate **below the line**. Two mechanisms hold the
 - **Thin borrow liquidity.** The long-tail markets currently have $0–$28K borrowable.
 
 The **liquidity line under TWAP-drag stress** is the number to watch. For example, the Bonk Market crosses the
-margin at about $0.9M of borrowable liquidity if an attacker can drag the EMA (assumed ×3 pump cost). That is about 30× what it holds today.
+margin at about $0.86M of borrowable liquidity if an attacker can drag the EMA (assumed ×3 pump cost). That is about 30× what it holds today.
+
+Data by Coingecko API (https://www.coingecko.com/en/api): every page that shows pool data carries this attribution.
 
 ## Run it
 
@@ -43,7 +47,7 @@ margin at about $0.9M of borrowable liquidity if an attacker can drag the EMA (a
 cp .env.example .env.local   # add your CoinGecko Pro API key (server-side only)
 npm install
 npm run dev                  # http://localhost:3000
-npm test                     # engine and classifier tests
+npm test                     # engine, classifier and data-layer tests
 ```
 
 Refresh the on-chain market snapshot (no key needed; uses public Solana RPC or `SOLANA_RPC_URL`):
@@ -63,6 +67,7 @@ npx tsx scripts/assess-live.mts
 | Path | What |
 |---|---|
 | `lib/engine/model.ts` | Pure risk engine: pool maths, TWAP guard, sweep, load line, liquidity line |
+| `lib/data.ts` | Server data layer: cached CoinGecko pools (failures are never cached or prerendered), ledger rows |
 | `lib/coingecko/` | CoinGecko client (pagination, fee lookup, cache, 429 back-off) and DEX → curve classifier |
 | `scripts/snapshot-kamino.mts` | Decodes Kamino reserves on-chain into `data/markets.json` |
 | `components/` | Terminal UI (ledger, hull and load line, payoff chart, inputs, pools) |

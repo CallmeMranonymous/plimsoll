@@ -114,10 +114,10 @@ function Ledger({ rows, current }: { rows: LedgerRow[]; current: string }) {
               <span className="min-w-0">
                 <span className="block text-[14px] font-medium leading-tight">{r.symbol}</span>
                 <span className="block text-[11px] text-ink-2 truncate">{r.market}</span>
-                {r.missing && <span aria-hidden className="block text-[11px] leading-tight text-ink-2 italic truncate">{r.missing}</span>}
               </span>
               <RatioRule value={r.maxRatio} rating={r.rating} />
               <Glyph rating={r.rating} />
+              {r.missing && <span aria-hidden className="col-span-3 -mt-2 text-[11px] leading-tight text-ink-2 italic">{r.missing}</span>}
               <span className="sr-only">{r.rating ? `${RATING_WORD[r.rating]}, worst ratio ${fmtRatio(r.maxRatio)} at the default ${DEFAULT_PARAMS.clmmDepthFactor.toFixed(1)}× CLMM depth` : `no rating: ${r.missing ?? "no pool data"}`}</span>
             </Link>
           </li>
@@ -151,7 +151,7 @@ function PoolsError({ market, pools }: { market: MarketRow; pools: Extract<PoolD
     <section className="py-6">
       <h1 className="serif text-[36px] m-0">{market.symbol} <span className="text-ink-2 text-[20px]">· {market.market}</span></h1>
       <p className="mt-4">Pool data from CoinGecko could not be loaded, so no finding is shown.</p>
-      <p className="num text-[12px] text-ink-2">GET /onchain/networks/solana/tokens/{market.mint}/pools → {pools.error}</p>
+      <p className="num text-[12px] text-ink-2 break-all">GET /onchain/networks/solana/tokens/{market.mint}/pools → {pools.error}</p>
       <RetryButton />
       <p className="text-[12px] text-ink-2 mt-4"><CoinGeckoAttribution /></p>
     </section>
@@ -398,7 +398,7 @@ function Conditions({ market, pools, sustain, budget, depth }: { market: MarketR
         <li>Net capital lost = pre-position + pump spend − proceeds from selling leftover tokens back into the pumped pools. Scenarios needing more than {usd(budget, 0)} of capital are skipped.</li>
         <li>Liquidity line: the borrowable liquidity in this market above which the on-chain cap stops being safe (worst ratio over 0.8). It tells you how much new lending would turn the current cap unsafe.</li>
         <li>TWAP drag is a stress, not the rating: it assumes the attacker holds the pump long enough for the TWAP to follow, at {sustain}× the pump spend. The multiplier is an assumption, not a measurement.</li>
-        <li>CoinGecko reports one combined reserve per pool. Concentrated-liquidity pools are counted at the chosen share ({depth.toFixed(2)}×) of that reserve; cpmm pools in full; bonding curves and unknown DEXes ({pools.pools.filter((p) => p.type === "excluded").length} pools) are excluded.</li>
+        <li>CoinGecko reports one combined reserve per pool. Concentrated-liquidity pools are counted at the chosen share ({depth.toFixed(2)}×) of that reserve; cpmm pools in full; bonding curves and unknown DEXes ({pools.pools.filter((p) => p.type === "curve" || p.type === "excluded").length} pools) are excluded.</li>
         <li>{market.oracleSensitivityNote}</li>
         <li>No transaction code or attack procedure is provided. Findings are estimates from public parameters and should be confirmed with the protocol before action.</li>
       </ol>

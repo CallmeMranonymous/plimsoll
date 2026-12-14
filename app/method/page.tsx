@@ -41,7 +41,7 @@ sell-back of L leftover tokens, split across pools in proportion to x'
           Concentrated-liquidity pools are counted at a depth share of {P.clmmDepthFactor} for the rating, with 0.25 and
           1.0 shown beside it. Pools are classified by CoinGecko DEX id:
         </p>
-        <ul className="pl-5">
+        <ul className="pl-5 list-disc space-y-1">
           <li>Constant product, counted in full: raydium, meteora-damm-v2, pumpswap.</li>
           <li>Concentrated liquidity, counted at the depth share: raydium-clmm, orca, meteora, meteora-dlmm-pro.</li>
           <li>Excluded as bonding curves (the price follows a launch curve, not a pool): pump-fun, letsbonk-fun, meteora-dbc, raydium-launchlab.</li>
@@ -101,7 +101,7 @@ payoff ratio  B / N        profit = B − N
         </p>
 
         <h2 className="label mt-10">6 · Data</h2>
-        <ul className="pl-5">
+        <ul className="pl-5 list-disc space-y-1">
           <li>Pools and prices: CoinGecko on-chain API (token pools, pool fees), cached for about a minute. <CoinGeckoAttribution /></li>
           <li>Market parameters: Kamino Lend reserve accounts read from Solana mainnet at one slot and decoded with
             Kamino&rsquo;s published SDK. Borrow capacity follows the program&rsquo;s own limit checks: available liquidity, reserve borrow
