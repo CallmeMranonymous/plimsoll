@@ -236,10 +236,10 @@ function Survey({ market, pools }: { market: MarketRow; pools: Extract<PoolData,
             <dt className="text-ink-2">Deposited now</dt><dd className="num m-0 text-right">{tokens(market.currentDepositsTokens)}</dd>
             <dt className="text-ink-2">Borrowable now</dt><dd className="num m-0 text-right">{usd(market.borrowableLiquidityUsd)}</dd>
             <dt className="text-ink-2">Liquidity line<sup>b</sup></dt>
-            <dd className="num m-0 text-right">{full.liquidityLineUsd === null ? "none ≤ $10B" : usd(full.liquidityLineUsd)}</dd>
+            <dd className="num m-0 text-right">{full.liquidityLineUsd === null ? "Safe at any liquidity up to $10B" : usd(full.liquidityLineUsd)}</dd>
             {hasGuard && <>
               <dt className="text-ink-2">Liquidity line, TWAP drag<sup>c</sup></dt>
-              <dd className="num m-0 text-right">{full.twapStressLiquidityLineUsd === null ? "none ≤ $10B" : usd(full.twapStressLiquidityLineUsd)}</dd>
+              <dd className="num m-0 text-right">{full.twapStressLiquidityLineUsd === null ? "Safe at any liquidity up to $10B" : usd(full.twapStressLiquidityLineUsd)}</dd>
             </>}
           </dl>
         </div>
@@ -269,7 +269,7 @@ function Survey({ market, pools }: { market: MarketRow; pools: Extract<PoolData,
 
       <Inputs market={market} pools={pools} />
       <PoolsTable pools={pools} />
-      <Conditions market={market} pools={pools} sustain={params.sustainMultiplier} budget={params.budgetUsd} />
+      <Conditions market={market} pools={pools} sustain={params.sustainMultiplier} budget={params.budgetUsd} depth={depth} />
     </article>
   );
 }
@@ -387,7 +387,7 @@ function PoolsTable({ pools }: { pools: Extract<PoolData, { ok: true }> }) {
   );
 }
 
-function Conditions({ market, pools, sustain, budget }: { market: MarketRow; pools: Extract<PoolData, { ok: true }>; sustain: number; budget: number }) {
+function Conditions({ market, pools, sustain, budget, depth }: { market: MarketRow; pools: Extract<PoolData, { ok: true }>; sustain: number; budget: number; depth: number }) {
   return (
     <section className="mt-10 mb-6">
       <h2 className="label m-0 mb-2">Conditions</h2>
@@ -395,7 +395,7 @@ function Conditions({ market, pools, sustain, budget }: { market: MarketRow; poo
         <li>Net capital lost = pre-position + pump spend − proceeds from selling leftover tokens back into the pumped pools. Scenarios needing more than {usd(budget, 0)} of capital are skipped.</li>
         <li>Liquidity line: the borrowable liquidity in this market above which the on-chain cap stops being safe (worst ratio over 0.8). It tells you how much new lending would turn the current cap unsafe.</li>
         <li>TWAP drag is a stress, not the rating: it assumes the attacker holds the pump long enough for the TWAP to follow, at {sustain}× the pump spend. The multiplier is an assumption, not a measurement.</li>
-        <li>CoinGecko reports one combined reserve per pool. Concentrated-liquidity pools are counted at the chosen share of that reserve; cpmm pools in full; bonding curves and unknown DEXes ({pools.pools.filter((p) => p.type === "excluded").length} pools) are excluded.</li>
+        <li>CoinGecko reports one combined reserve per pool. Concentrated-liquidity pools are counted at the chosen share ({depth.toFixed(2)}×) of that reserve; cpmm pools in full; bonding curves and unknown DEXes ({pools.pools.filter((p) => p.type === "excluded").length} pools) are excluded.</li>
         <li>{market.oracleSensitivityNote}</li>
         <li>No transaction code or attack procedure is provided. Findings are estimates from public parameters and should be confirmed with the protocol before action.</li>
       </ol>
