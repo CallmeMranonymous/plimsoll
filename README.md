@@ -1,5 +1,7 @@
 # Plimsoll
 
+**Live: https://plimsoll-terminal.vercel.app**
+
 **Plimsoll estimates whether current Solana collateral market parameters make a Mango-style price-manipulation attack economically profitable.**
 
 A ship's Plimsoll line marks how deep it can safely sit in the water. Plimsoll draws the same line for lending
