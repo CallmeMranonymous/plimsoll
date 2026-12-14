@@ -13,6 +13,8 @@ export interface MarketRow extends Market {
   borrowSide: { symbol: string; usd: number; limit: string }[];
   oracleSource: string;
   oracleSensitivityNote: string;
+  /** Plain-words oracle caveat shown beside the rating (set for tokens that mostly trade off Solana). */
+  oracleHeadlineNote: string | null;
   priceUsdOnchain: number;
   sourceUrl: string;
   capturedAt: string;

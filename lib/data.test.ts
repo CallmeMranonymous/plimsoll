@@ -80,3 +80,18 @@ describe("ledger", () => {
     expect(rows.every((r) => r.rating === null && r.missing === "no priceable pools")).toBe(true);
   });
 });
+
+describe("oracle headline note", () => {
+  it("is set, in plain words, for the two markets that mostly trade off Solana", () => {
+    for (const sym of ["HYPE", "ZEC"]) {
+      const m = SNAPSHOT.markets.find((x) => x.symbol === sym)!;
+      expect(m.oracleHeadlineNote).toBe(`Most ${sym} trading happens off Solana. We assume the worst case: that a Solana pump fully moves the price Kamino uses. The real risk is likely lower.`);
+    }
+  });
+
+  it("is absent everywhere else, so no other market page changes", () => {
+    const others = SNAPSHOT.markets.filter((x) => x.symbol !== "HYPE" && x.symbol !== "ZEC");
+    expect(others.length).toBe(SNAPSHOT.markets.length - 2);
+    expect(others.every((m) => m.oracleHeadlineNote === null)).toBe(true);
+  });
+});

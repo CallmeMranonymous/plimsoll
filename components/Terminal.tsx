@@ -219,6 +219,11 @@ function Survey({ market, pools }: { market: MarketRow; pools: Extract<PoolData,
         <p aria-live="polite" className="text-[15px] sm:text-[16px] max-w-[70ch] mt-3 mb-0 leading-relaxed">
           <Finding market={market} best={best} rating={shownRating} mode={mode} cap={cap} atOnChainCap={atOnChainCap} depth={depth} />
         </p>
+        {market.oracleHeadlineNote && (
+          <p className="oracle-note text-[13px] sm:text-[14px] text-ink-2 max-w-[70ch] mt-3 mb-0 pl-3 border-l-2 border-rule leading-relaxed">
+            {market.oracleHeadlineNote}
+          </p>
+        )}
       </header>
 
       <dl className="grid grid-cols-2 md:grid-cols-5 border-y border-ink mt-6 mb-0 [&>div:last-child]:col-span-2 md:[&>div:last-child]:col-span-1">

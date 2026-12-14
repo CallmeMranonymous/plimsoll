@@ -20,7 +20,8 @@ const U64_MAX = 18446744073709551615n;
 
 // Collateral assets to cover: one row per (market, token). SOL is the control case. Only crypto collateral whose
 // oracle can plausibly follow Solana DEX prices is listed; tokenised stocks, RWAs, stables and LSTs are left out.
-const TARGETS: { market: string; marketName: string; symbol: string }[] = [
+// offSolana: most trading in the token happens on other chains or venues; the market page says so beside the rating.
+const TARGETS: { market: string; marketName: string; symbol: string; offSolana?: boolean }[] = [
   { market: "7u3HeHxYDLhnCoErrtycNokbQYbWGzLs6JSDqGAv5PfF", marketName: "Main Market", symbol: "SOL" },
   { market: "7WQeTuLsFrZsgnHW7ddFdNfhfJAViqH4mvcFZPQ5zuQ9", marketName: "Bonk Market", symbol: "BONK" },
   { market: "9wmqLq3n3KdQBbNfwqrF3PwcLgZ9edZ7hW5TsaC3o6uj", marketName: "JTO Market", symbol: "JTO" },
@@ -35,8 +36,8 @@ const TARGETS: { market: string; marketName: string; symbol: string }[] = [
   { market: "ByYiZxp8QrdN9qbdtaAiePN8AAr3qvTPppNJDpf5DVJ5", marketName: "Altcoins Market", symbol: "JTO" },
   { market: "ByYiZxp8QrdN9qbdtaAiePN8AAr3qvTPppNJDpf5DVJ5", marketName: "Altcoins Market", symbol: "PYTH" },
   { market: "ByYiZxp8QrdN9qbdtaAiePN8AAr3qvTPppNJDpf5DVJ5", marketName: "Altcoins Market", symbol: "W" },
-  { market: "FteaGMVCLDF4eonrTiQkRQ5kby5ohwCfaMD2mNiPkZL7", marketName: "HYPE Market", symbol: "HYPE" },
-  { market: "GBJ3bzUiMfwC9ugaF3MM68EXMDyTUb5UryRRAcVjEowd", marketName: "ZEC Market", symbol: "ZEC" },
+  { market: "FteaGMVCLDF4eonrTiQkRQ5kby5ohwCfaMD2mNiPkZL7", marketName: "HYPE Market", symbol: "HYPE", offSolana: true },
+  { market: "GBJ3bzUiMfwC9ugaF3MM68EXMDyTUb5UryRRAcVjEowd", marketName: "ZEC Market", symbol: "ZEC", offSolana: true },
 ];
 
 async function rpc(method: string, params: unknown[]) {
@@ -179,6 +180,7 @@ async function main() {
       oracleSensitivityNote: priceOracle === "PythLazer"
         ? "Pyth aggregates publisher prices across venues; how far a Solana DEX pump moves it is not measured, so the worst case (fully DEX-driven) is assumed."
         : "Scope takes the most recent of several price sources; how far a Solana DEX pump moves them is not measured, so the worst case (fully DEX-driven) is assumed.",
+      oracleHeadlineNote: t.offSolana ? `Most ${t.symbol} trading happens off Solana. We assume the worst case: that a Solana pump fully moves the price Kamino uses. The real risk is likely lower.` : null,
       twapGuardBps: Number(ti.maxTwapDivergenceBps.toString()) || null,
       priceUsdOnchain: sf(r.liquidity.marketPriceSf),
       sourceUrl: `https://solscan.io/account/${entry.reserve}`,
