@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { DEFAULT_PARAMS } from "@/lib/engine/model";
+import { CoinGeckoAttribution } from "@/components/Attribution";
 
 export const metadata: Metadata = { title: "Method — Plimsoll" };
 
@@ -77,7 +78,7 @@ payoff ratio  B / N        profit = B − N`}</pre>
 
         <h2 className="label mt-10">6 · Data</h2>
         <ul className="pl-5">
-          <li>Pools and prices: CoinGecko on-chain API (token pools, pool fees), cached for about a minute.</li>
+          <li>Pools and prices: CoinGecko on-chain API (token pools, pool fees), cached for about a minute. <CoinGeckoAttribution /></li>
           <li>Market parameters: Kamino Lend reserve accounts read from Solana mainnet at one slot and decoded with
             Kamino&rsquo;s published SDK. Borrow capacity follows the program&rsquo;s own limit checks: available liquidity, reserve borrow
             limit, borrow limit outside elevation groups, utilisation limit and daily borrow cap.</li>
@@ -91,6 +92,11 @@ payoff ratio  B / N        profit = B − N`}</pre>
           multi-block MEV and off-chain venues. Any finding over the line is reported privately to the protocol before it is published.
         </p>
       </article>
+      <footer className="border-t border-rule py-6 text-[12px] leading-relaxed text-ink-2 flex flex-wrap gap-x-6 gap-y-2">
+        <Link href="/" className="underline underline-offset-2">Back to the terminal</Link>
+        <span>Pool data: CoinGecko on-chain API. Market data: Kamino Lend reserve accounts.</span>
+        <CoinGeckoAttribution />
+      </footer>
     </div>
   );
 }

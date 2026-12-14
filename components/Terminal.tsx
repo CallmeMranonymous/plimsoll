@@ -8,6 +8,7 @@ import {
 import type { LedgerRow, MarketRow, PoolData } from "@/lib/data";
 import { pct, ratio as fmtRatio, shortAddr, tokens, usd, utc } from "@/lib/format";
 import { Glyph, Num, RATING_COLOR, RATING_WORD } from "./bits";
+import { CoinGeckoAttribution } from "./Attribution";
 import { Hull } from "./Hull";
 import { PayoffChart } from "./PayoffChart";
 
@@ -31,6 +32,7 @@ export function Terminal({ ledger, current, market, pools, snapshot }: {
         <span>Plimsoll estimates whether current Solana collateral market parameters make a Mango-style price-manipulation attack economically profitable.</span>
         <Link href="/method" className="underline underline-offset-2">Method and assumptions</Link>
         <span>Pool data: CoinGecko on-chain API. Market data: Kamino Lend reserve accounts.</span>
+        <CoinGeckoAttribution />
       </footer>
     </div>
   );
@@ -116,7 +118,8 @@ function Ledger({ rows, current }: { rows: LedgerRow[]; current: string }) {
           </li>
         ))}
       </ul>
-      <p className="hidden lg:block text-[11px] text-ink-2 mt-3 leading-snug">↑ ↓ to move, Enter to open. Ratio = borrow ÷ net capital lost, worst case at the on-chain cap.</p>
+      <p className="text-[11px] text-ink-2 mt-2 lg:mt-3 mb-0 leading-snug">Pool data: <CoinGeckoAttribution /></p>
+      <p className="hidden lg:block text-[11px] text-ink-2 mt-2 leading-snug">↑ ↓ to move, Enter to open. Ratio = borrow ÷ net capital lost, worst case at the on-chain cap.</p>
     </nav>
   );
 }
@@ -145,6 +148,7 @@ function PoolsError({ market, pools }: { market: MarketRow; pools: Extract<PoolD
       <p className="mt-4">Pool data from CoinGecko could not be loaded, so no finding is shown.</p>
       <p className="num text-[12px] text-ink-2">GET /onchain/networks/solana/tokens/{market.mint}/pools → {pools.error}</p>
       <RetryButton />
+      <p className="text-[12px] text-ink-2 mt-4"><CoinGeckoAttribution /></p>
     </section>
   );
 }
@@ -344,13 +348,14 @@ function PoolsTable({ pools }: { pools: Extract<PoolData, { ok: true }> }) {
   const shown = all ? sorted : sorted.slice(0, 10);
   const total = (t: string) => sorted.filter((p) => p.type === t).reduce((a, p) => a + p.reserveUsd, 0);
   if (sorted.length === 0) return (
-    <section className="mt-10"><h2 className="label">Pools surveyed</h2><p>No pools found for this asset on CoinGecko (queried {pools.mint}).</p></section>
+    <section className="mt-10"><h2 className="label">Pools surveyed</h2><p>No pools found for this asset on CoinGecko (queried {pools.mint}).</p><p className="text-[12px] text-ink-2"><CoinGeckoAttribution /></p></section>
   );
   return (
     <section className="mt-10">
       <h2 className="label m-0 mb-2">Pools surveyed · {sorted.length} from CoinGecko, {pools.pagesRead} pages</h2>
       <p className="text-[12px] text-ink-2 mt-0">
         Reserves by type: <span className="num">cpmm {usd(total("cpmm"))} · clmm {usd(total("clmm"))} · curve {usd(total("curve"))} · excluded {usd(total("excluded"))}</span>
+        {" · "}<CoinGeckoAttribution />
       </p>
       <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
       <table className="w-full min-w-[560px] text-[13px] border-collapse">
