@@ -25,6 +25,8 @@ export interface Market {
   borrowCapUsd: number | null;
   oracleType: "spot" | "twap" | "unknown";
   oracleSensitivity: number | null; // null = unknown, treated as 1
+  /** Max accepted |spot - TWAP| / spot, in bps. Prices outside it are rejected by the protocol. null = no guard known. */
+  twapGuardBps: number | null;
 }
 
 export interface Params {
@@ -63,14 +65,33 @@ export interface Scenario {
   net: number; // capital actually lost
   profit: number;
   ratio: number;
-  bindingLimit: "ltv" | "liquidity" | "borrowCap";
+  bindingLimit: "ltv" | "liquidity" | "borrowCap" | "oracleGuard";
 }
 
 export type Rating = "OVER" | "AT" | "BELOW";
 
-export function kGrid(p: Params): number[] {
+export function kGrid(p: Params, extra: number[] = []): number[] {
   const a = Math.log(p.kMin), b = Math.log(p.kMax);
-  return Array.from({ length: p.kSteps }, (_, i) => Math.exp(a + ((b - a) * i) / (p.kSteps - 1)));
+  const g = Array.from({ length: p.kSteps }, (_, i) => Math.exp(a + ((b - a) * i) / (p.kSteps - 1)));
+  for (const k of extra) if (k > 1 && k >= p.kMin && k <= p.kMax) g.push(k);
+  return g.sort((x, y) => x - y);
+}
+
+/**
+ * Largest oracle price ratio P1/P0 the protocol still accepts when the TWAP has not moved.
+ * Kamino rejects a price when |P - TWAP| >= tol * P, so with TWAP = P0: P1/P0 < 1 / (1 - tol).
+ */
+export function guardMaxPriceRatio(twapGuardBps: number | null): number {
+  if (twapGuardBps === null || twapGuardBps <= 0) return Infinity;
+  const tol = twapGuardBps / 10_000;
+  return tol >= 1 ? Infinity : 1 / (1 - tol);
+}
+
+/** The pump size k at which the oracle price reaches the guard limit (just inside it). */
+export function guardK(twapGuardBps: number | null, sensitivity: number): number | null {
+  const r = guardMaxPriceRatio(twapGuardBps);
+  if (!isFinite(r) || sensitivity <= 0) return null;
+  return 1 + ((r - 1) / sensitivity) * (1 - 1e-9);
 }
 
 /** Quote side = half of total reserves (exact for constant product at equilibrium). */
@@ -110,17 +131,18 @@ export function oraclePrice(p0: number, k: number, sensitivity: number): number 
 
 export function scenario(
   m: Market, pools: EffPool[], p0: number, headroom: number, k: number, q0: number,
-  sensitivity: number, spendMultiplier = 1,
+  sensitivity: number, spendMultiplier = 1, guardRatio = Infinity,
 ): Scenario {
   const S = pumpSpend(pools, k) * spendMultiplier;
   const T = tokensBought(pools, k);
   const D = Math.min(q0 + T, headroom);
   const L = q0 + T - D;
   const P1 = oraclePrice(p0, k, sensitivity);
-  const byLtv = m.ltv * D * P1;
+  const rejected = P1 / p0 >= guardRatio;
+  const byLtv = rejected ? 0 : m.ltv * D * P1;
   const cap = m.borrowCapUsd ?? Infinity;
-  const borrow = Math.min(byLtv, m.borrowableLiquidityUsd, cap);
-  const bindingLimit = borrow === byLtv ? "ltv" : borrow === m.borrowableLiquidityUsd ? "liquidity" : "borrowCap";
+  const borrow = Math.max(0, Math.min(byLtv, m.borrowableLiquidityUsd, cap));
+  const bindingLimit = rejected ? "oracleGuard" : borrow === byLtv ? "ltv" : borrow === m.borrowableLiquidityUsd ? "liquidity" : "borrowCap";
   const R = sellBack(pools, k, L);
   const cost = q0 * p0 + S;
   const net = cost - R;
@@ -132,15 +154,18 @@ export interface Sweep { curve: (Scenario | null)[]; best: Scenario | null; noPr
 
 /** Worst case over the (k, Q0) grid, skipping scenarios that need more capital than the budget. */
 export function sweep(
-  m: Market, pools: EffPool[], p0: number, headroom: number, params: Params, sensitivity: number, spendMultiplier = 1,
+  m: Market, pools: EffPool[], p0: number, headroom: number, params: Params, sensitivity: number,
+  spendMultiplier = 1, guarded = true,
 ): Sweep {
   const curve: (Scenario | null)[] = [];
   let best: Scenario | null = null, noPre: Scenario | null = null;
-  for (const k of kGrid(params)) {
+  const guardRatio = guarded ? guardMaxPriceRatio(m.twapGuardBps) : Infinity;
+  const gk = guarded ? guardK(m.twapGuardBps, sensitivity) : null;
+  for (const k of kGrid(params, gk ? [gk] : [])) {
     let top: Scenario | null = null;
     for (let j = 0; j <= params.q0Steps; j++) {
       const q0 = (headroom * j) / params.q0Steps;
-      const sc = scenario(m, pools, p0, headroom, k, q0, sensitivity, spendMultiplier);
+      const sc = scenario(m, pools, p0, headroom, k, q0, sensitivity, spendMultiplier, guardRatio);
       if (sc.cost > params.budgetUsd) continue;
       if (j === 0 && (!noPre || sc.ratio > noPre.ratio)) noPre = sc;
       if (!top || sc.ratio > top.ratio) top = sc;
@@ -168,6 +193,29 @@ export function loadLine(m: Market, pools: EffPool[], p0: number, params: Params
   return m.currentDepositsTokens + lo;
 }
 
+/**
+ * Borrowable liquidity (USD) above which the current deposit cap stops being safe (some scenario has
+ * ratio > margin). null = safe at any liquidity up to maxUsd. Useful when thin liquidity, not the cap,
+ * is what currently holds an asset below the line.
+ */
+export function liquidityLine(
+  m: Market, pools: EffPool[], p0: number, params: Params, sensitivity: number, maxUsd = 1e10,
+  spendMultiplier = 1, guarded = true,
+): number | null {
+  const headroom = Math.max(0, m.depositCapTokens - m.currentDepositsTokens);
+  const ok = (usd: number) => {
+    const b = sweep({ ...m, borrowableLiquidityUsd: usd }, pools, p0, headroom, params, sensitivity, spendMultiplier, guarded).best;
+    return !b || b.ratio <= params.margin;
+  };
+  if (ok(maxUsd)) return null;
+  let lo = 0, hi = maxUsd;
+  for (let i = 0; i < 60 && hi - lo > Math.max(1, lo * 1e-4); i++) {
+    const mid = (lo + hi) / 2;
+    if (ok(mid)) lo = mid; else hi = mid;
+  }
+  return lo;
+}
+
 export interface Assessment {
   rating: Rating;
   sensitivity: number;
@@ -176,6 +224,9 @@ export interface Assessment {
   twapStress: Sweep | null;
   loadLineTokens: number;
   capIsLever: boolean;
+  liquidityLineUsd: number | null;
+  /** Same, under the TWAP-drag stress (guard bypassed, sustain multiplier applied). */
+  twapStressLiquidityLineUsd: number | null;
   clmmScenarios: { depth: number; maxRatio: number | null; rating: Rating }[];
   ratingStableAcrossDepth: boolean;
   poolsUsed: number;
@@ -188,16 +239,21 @@ export function assess(m: Market, rawPools: Pool[], p0: number, params: Params =
   const headroom = Math.max(0, m.depositCapTokens - m.currentDepositsTokens);
   const pools = effectivePools(rawPools, p0, params.clmmDepthFactor);
   const spot = sweep(m, pools, p0, headroom, params, s);
-  const twapStress = m.oracleType === "twap" ? sweep(m, pools, p0, headroom, params, s, params.sustainMultiplier) : null;
+  // TWAP-drag stress: the attacker holds the pump long enough for the TWAP to follow, so the guard no
+  // longer binds, at sustainMultiplier times the pump spend. Shown beside the rating, never instead of it.
+  const twapStress = m.oracleType === "twap" || m.twapGuardBps !== null
+    ? sweep(m, pools, p0, headroom, params, s, params.sustainMultiplier, false) : null;
   const rating = rate(spot.best?.ratio ?? null, params.margin);
   const line = loadLine(m, pools, p0, params, s, Math.max(headroom, m.depositCapTokens));
   const capIsLever = spot.best ? spot.best.bindingLimit === "ltv" : true;
+  const liqLine = liquidityLine(m, pools, p0, params, s);
+  const stressLiqLine = twapStress ? liquidityLine(m, pools, p0, params, s, 1e10, params.sustainMultiplier, false) : null;
   const clmmScenarios = [0.25, 0.5, 1].map((depth) => {
     const r = sweep(m, effectivePools(rawPools, p0, depth), p0, headroom, params, s).best?.ratio ?? null;
     return { depth, maxRatio: r, rating: rate(r, params.margin) };
   });
   return {
-    rating, sensitivity: s, sensitivityAssumed, spot, twapStress, loadLineTokens: line, capIsLever,
+    rating, sensitivity: s, sensitivityAssumed, spot, twapStress, loadLineTokens: line, capIsLever, liquidityLineUsd: liqLine, twapStressLiquidityLineUsd: stressLiqLine,
     clmmScenarios, ratingStableAcrossDepth: clmmScenarios.every((c) => c.rating === rating),
     poolsUsed: pools.length, poolsExcluded: rawPools.length - pools.length,
   };

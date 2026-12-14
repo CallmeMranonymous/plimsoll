@@ -1,0 +1,1777 @@
+{
+ "slot": 481147800,
+ "fetchedAt": "2026-12-13T20:49:43.520Z",
+ "reserves": {
+  "SOL@main": {
+   "reserve": "d4A2prbA2whesmvHaL88BH6Ewn5N4bTSU2Ze8P6Bc4Q",
+   "market": "7u3HeHxYDLhnCoErrtycNokbQYbWGzLs6JSDqGAv5PfF",
+   "mint": "So11111111111111111111111111111111111111112",
+   "decimals": 9,
+   "ltvPct": 74,
+   "liqThresholdPct": 80,
+   "status": 0,
+   "depositLimitTokens": 10000000,
+   "borrowLimitTokens": 9000000,
+   "borrowLimitOutsideEG": 18446744073.709553,
+   "availableTokens": 508607.515111034,
+   "borrowedTokens": 2185617.890689654,
+   "totalSupplyTokens": 2694225.4058006876,
+   "marketPriceUsd": 57.95057418294503,
+   "depositWithdrawalCap": {
+    "cap": "1000000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "1000000000000000",
+    "interval": "86400"
+   },
+   "elevationGroups": [
+    2,
+    4,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "125",
+   "utilBlockAbovePct": 90,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "SOL",
+    "maxAgePriceSeconds": "120",
+    "maxAgeTwapSeconds": "240",
+    "maxTwapDivergenceBps": "1000",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "0",
+     "upper": "0",
+     "exp": "0"
+    },
+    "scopeFeed": "3t4JZcueEzTbVP6kLxXrL3VpWx45jDer4eqysweBchNH",
+    "scopePriceChain": [
+     3,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     455,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "JUP@alt": {
+   "reserve": "3AKyRviT87dt9jP3RHpfFjxmSVNbR68Wx7UejnUyaSFH",
+   "market": "ByYiZxp8QrdN9qbdtaAiePN8AAr3qvTPppNJDpf5DVJ5",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "decimals": 6,
+   "ltvPct": 20,
+   "liqThresholdPct": 40,
+   "status": 0,
+   "depositLimitTokens": 1000000,
+   "borrowLimitTokens": 0,
+   "borrowLimitOutsideEG": 18446744073709.55,
+   "availableTokens": 28682.474456,
+   "borrowedTokens": 386.0239614079775,
+   "totalSupplyTokens": 29068.498417407976,
+   "marketPriceUsd": 0.20315156,
+   "depositWithdrawalCap": {
+    "cap": "30000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "2000000000000",
+    "interval": "86400"
+   },
+   "elevationGroups": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "500",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "JUP",
+    "maxAgePriceSeconds": "120",
+    "maxAgeTwapSeconds": "120",
+    "maxTwapDivergenceBps": "1000",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "0",
+     "upper": "0",
+     "exp": "0"
+    },
+    "scopeFeed": "3NJYftD5sjVfxSnUdZ1wVML8f3aC6mp1CXCL6L7TnU8C",
+    "scopePriceChain": [
+     267,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     268,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "POPCAT@alt": {
+   "reserve": "3xSpNvuHAfyzpWxUg2kJkVHWhrBcGLL7RxkZyzecQZkw",
+   "market": "ByYiZxp8QrdN9qbdtaAiePN8AAr3qvTPppNJDpf5DVJ5",
+   "mint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "decimals": 9,
+   "ltvPct": 30,
+   "liqThresholdPct": 40,
+   "status": 0,
+   "depositLimitTokens": 50000000,
+   "borrowLimitTokens": 0,
+   "borrowLimitOutsideEG": 0,
+   "availableTokens": 2572987.494003523,
+   "borrowedTokens": 0,
+   "totalSupplyTokens": 2572987.494003523,
+   "marketPriceUsd": 0.02438583,
+   "depositWithdrawalCap": {
+    "cap": "6000000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "0",
+    "interval": "0"
+   },
+   "elevationGroups": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "500",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "POPCAT",
+    "maxAgePriceSeconds": "120",
+    "maxAgeTwapSeconds": "120",
+    "maxTwapDivergenceBps": "2000",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "0",
+     "upper": "0",
+     "exp": "0"
+    },
+    "scopeFeed": "3NJYftD5sjVfxSnUdZ1wVML8f3aC6mp1CXCL6L7TnU8C",
+    "scopePriceChain": [
+     492,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     493,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "JTO@alt": {
+   "reserve": "8PYYKF4ZvteefFBmtb9SMHmhZKnDWQH86z59mPZBfhHu",
+   "market": "ByYiZxp8QrdN9qbdtaAiePN8AAr3qvTPppNJDpf5DVJ5",
+   "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+   "decimals": 9,
+   "ltvPct": 20,
+   "liqThresholdPct": 40,
+   "status": 0,
+   "depositLimitTokens": 250000,
+   "borrowLimitTokens": 0,
+   "borrowLimitOutsideEG": 18446744073.709553,
+   "availableTokens": 6891.418170002,
+   "borrowedTokens": 0.0014942542067587679,
+   "totalSupplyTokens": 6891.4196642562065,
+   "marketPriceUsd": 0.15498669,
+   "depositWithdrawalCap": {
+    "cap": "8000000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "400000000000000",
+    "interval": "86400"
+   },
+   "elevationGroups": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "500",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "JTO",
+    "maxAgePriceSeconds": "120",
+    "maxAgeTwapSeconds": "120",
+    "maxTwapDivergenceBps": "1000",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "0",
+     "upper": "0",
+     "exp": "0"
+    },
+    "scopeFeed": "3NJYftD5sjVfxSnUdZ1wVML8f3aC6mp1CXCL6L7TnU8C",
+    "scopePriceChain": [
+     146,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     147,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "PENGU@alt": {
+   "reserve": "CZWSgQvX9UJVympc9YTLjc57RLx5EGvMT75WFtC3CUp7",
+   "market": "ByYiZxp8QrdN9qbdtaAiePN8AAr3qvTPppNJDpf5DVJ5",
+   "mint": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+   "decimals": 6,
+   "ltvPct": 40,
+   "liqThresholdPct": 50,
+   "status": 0,
+   "depositLimitTokens": 1000000000,
+   "borrowLimitTokens": 0,
+   "borrowLimitOutsideEG": 0,
+   "availableTokens": 26329543.21466,
+   "borrowedTokens": 0,
+   "totalSupplyTokens": 26329543.21466,
+   "marketPriceUsd": 0.00325195,
+   "depositWithdrawalCap": {
+    "cap": "300000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "0",
+    "interval": "0"
+   },
+   "elevationGroups": [
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "500",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 1,
+   "oracle": {
+    "name": "PENGU",
+    "maxAgePriceSeconds": "120",
+    "maxAgeTwapSeconds": "120",
+    "maxTwapDivergenceBps": "2000",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "0",
+     "upper": "0",
+     "exp": "0"
+    },
+    "scopeFeed": "3NJYftD5sjVfxSnUdZ1wVML8f3aC6mp1CXCL6L7TnU8C",
+    "scopePriceChain": [
+     109,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     111,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "BONK@alt": {
+   "reserve": "CoFdsnQeCUyJefhKK6GQaAPT9PEx8Xcs2jejtp9jgn38",
+   "market": "ByYiZxp8QrdN9qbdtaAiePN8AAr3qvTPppNJDpf5DVJ5",
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "decimals": 5,
+   "ltvPct": 30,
+   "liqThresholdPct": 40,
+   "status": 0,
+   "depositLimitTokens": 1500000000000,
+   "borrowLimitTokens": 0,
+   "borrowLimitOutsideEG": 184467440737095.53,
+   "availableTokens": 95035571212.48746,
+   "borrowedTokens": 2527955.6952271108,
+   "totalSupplyTokens": 95038099168.18268,
+   "marketPriceUsd": 0.000001887599999999233,
+   "depositWithdrawalCap": {
+    "cap": "200000000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "3000000000000000",
+    "interval": "86400"
+   },
+   "elevationGroups": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "500",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "BONK",
+    "maxAgePriceSeconds": "120",
+    "maxAgeTwapSeconds": "150",
+    "maxTwapDivergenceBps": "2000",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "0",
+     "upper": "0",
+     "exp": "0"
+    },
+    "scopeFeed": "3NJYftD5sjVfxSnUdZ1wVML8f3aC6mp1CXCL6L7TnU8C",
+    "scopePriceChain": [
+     68,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     69,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "W@alt": {
+   "reserve": "Dd7KhG2zJbrEDCq1rJJWg9mcDSfrdt3ExtzcA12zy1f9",
+   "market": "ByYiZxp8QrdN9qbdtaAiePN8AAr3qvTPppNJDpf5DVJ5",
+   "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+   "decimals": 6,
+   "ltvPct": 20,
+   "liqThresholdPct": 40,
+   "status": 0,
+   "depositLimitTokens": 2500000,
+   "borrowLimitTokens": 0,
+   "borrowLimitOutsideEG": 18446744073709.55,
+   "availableTokens": 478723.019222,
+   "borrowedTokens": 4.163622279864828,
+   "totalSupplyTokens": 478727.18284427986,
+   "marketPriceUsd": 0.007089529999999999,
+   "depositWithdrawalCap": {
+    "cap": "30000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "2000000000000",
+    "interval": "86400"
+   },
+   "elevationGroups": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "500",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "W",
+    "maxAgePriceSeconds": "120",
+    "maxAgeTwapSeconds": "120",
+    "maxTwapDivergenceBps": "1000",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "0",
+     "upper": "0",
+     "exp": "0"
+    },
+    "scopeFeed": "3NJYftD5sjVfxSnUdZ1wVML8f3aC6mp1CXCL6L7TnU8C",
+    "scopePriceChain": [
+     358,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     359,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "WIF@alt": {
+   "reserve": "GvPEtF7MsZceLbrrjprfcKN9quJ7EW221c4H9TVuWQUo",
+   "market": "ByYiZxp8QrdN9qbdtaAiePN8AAr3qvTPppNJDpf5DVJ5",
+   "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+   "decimals": 6,
+   "ltvPct": 30,
+   "liqThresholdPct": 40,
+   "status": 0,
+   "depositLimitTokens": 100000000,
+   "borrowLimitTokens": 0,
+   "borrowLimitOutsideEG": 18446744073709.55,
+   "availableTokens": 346709.955464,
+   "borrowedTokens": 46.001763481222206,
+   "totalSupplyTokens": 346755.95722748124,
+   "marketPriceUsd": 0.11338613,
+   "depositWithdrawalCap": {
+    "cap": "30000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "500000000000",
+    "interval": "86400"
+   },
+   "elevationGroups": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "500",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "WIF",
+    "maxAgePriceSeconds": "120",
+    "maxAgeTwapSeconds": "150",
+    "maxTwapDivergenceBps": "1500",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "0",
+     "upper": "0",
+     "exp": "0"
+    },
+    "scopeFeed": "3NJYftD5sjVfxSnUdZ1wVML8f3aC6mp1CXCL6L7TnU8C",
+    "scopePriceChain": [
+     462,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     463,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "PYTH@alt": {
+   "reserve": "HXSE82voKcf8x2rdeLr73yASNhzWWGcTz3Shq6UFaEHA",
+   "market": "ByYiZxp8QrdN9qbdtaAiePN8AAr3qvTPppNJDpf5DVJ5",
+   "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+   "decimals": 6,
+   "ltvPct": 20,
+   "liqThresholdPct": 40,
+   "status": 0,
+   "depositLimitTokens": 2000000,
+   "borrowLimitTokens": 0,
+   "borrowLimitOutsideEG": 18446744073709.55,
+   "availableTokens": 62331.643032,
+   "borrowedTokens": 67.48411228431749,
+   "totalSupplyTokens": 62399.12714428432,
+   "marketPriceUsd": 0.04156453,
+   "depositWithdrawalCap": {
+    "cap": "25000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "1500000000000",
+    "interval": "86400"
+   },
+   "elevationGroups": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "500",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "PYTH",
+    "maxAgePriceSeconds": "120",
+    "maxAgeTwapSeconds": "120",
+    "maxTwapDivergenceBps": "1000",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "0",
+     "upper": "0",
+     "exp": "0"
+    },
+    "scopeFeed": "3NJYftD5sjVfxSnUdZ1wVML8f3aC6mp1CXCL6L7TnU8C",
+    "scopePriceChain": [
+     133,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     134,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "USDC@alt": {
+   "reserve": "9TD2TSv4pENb8VwfbVYg25jvym7HN6iuAR6pFNSrKjqQ",
+   "market": "ByYiZxp8QrdN9qbdtaAiePN8AAr3qvTPppNJDpf5DVJ5",
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "decimals": 6,
+   "ltvPct": 65,
+   "liqThresholdPct": 75,
+   "status": 0,
+   "depositLimitTokens": 10000000,
+   "borrowLimitTokens": 200,
+   "borrowLimitOutsideEG": 18446744073709.55,
+   "availableTokens": 105958.862503,
+   "borrowedTokens": 87124.92294207045,
+   "totalSupplyTokens": 193083.78544507045,
+   "marketPriceUsd": 0.99988468,
+   "depositWithdrawalCap": {
+    "cap": "10000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "6000000000000",
+    "interval": "86400"
+   },
+   "elevationGroups": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "100",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "USDC",
+    "maxAgePriceSeconds": "300",
+    "maxAgeTwapSeconds": "300",
+    "maxTwapDivergenceBps": "300",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "98",
+     "upper": "105",
+     "exp": "2"
+    },
+    "scopeFeed": "3t4JZcueEzTbVP6kLxXrL3VpWx45jDer4eqysweBchNH",
+    "scopePriceChain": [
+     13,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     456,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "BONK@bonk": {
+   "reserve": "CEeGQ7SPaYd7Cdrrmom2pGjivtAyguzNkGPJUkZKZQXE",
+   "market": "7WQeTuLsFrZsgnHW7ddFdNfhfJAViqH4mvcFZPQ5zuQ9",
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "decimals": 5,
+   "ltvPct": 50,
+   "liqThresholdPct": 60,
+   "status": 0,
+   "depositLimitTokens": 100000000000,
+   "borrowLimitTokens": 0,
+   "borrowLimitOutsideEG": 184467440737095.53,
+   "availableTokens": 27131195496.85102,
+   "borrowedTokens": 0,
+   "totalSupplyTokens": 27131195496.85102,
+   "marketPriceUsd": 0.000001892699999999671,
+   "depositWithdrawalCap": {
+    "cap": "100000000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "0",
+    "interval": "0"
+   },
+   "elevationGroups": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "500",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "BONK",
+    "maxAgePriceSeconds": "120",
+    "maxAgeTwapSeconds": "120",
+    "maxTwapDivergenceBps": "2000",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "0",
+     "upper": "0",
+     "exp": "0"
+    },
+    "scopeFeed": "3NJYftD5sjVfxSnUdZ1wVML8f3aC6mp1CXCL6L7TnU8C",
+    "scopePriceChain": [
+     68,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     69,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "USDC@bonk": {
+   "reserve": "2187ciVuR8fScuGkQYJBtgTjgXFjdKNefafxUSvHjh2T",
+   "market": "7WQeTuLsFrZsgnHW7ddFdNfhfJAViqH4mvcFZPQ5zuQ9",
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "decimals": 6,
+   "ltvPct": 0,
+   "liqThresholdPct": 0,
+   "status": 0,
+   "depositLimitTokens": 10000000,
+   "borrowLimitTokens": 800000,
+   "borrowLimitOutsideEG": 18446744073709.55,
+   "availableTokens": 2697.693527,
+   "borrowedTokens": 3125.8491970072596,
+   "totalSupplyTokens": 5823.5427240072595,
+   "marketPriceUsd": 0.99988468,
+   "depositWithdrawalCap": {
+    "cap": "10000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "8000000000000",
+    "interval": "86400"
+   },
+   "elevationGroups": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "100",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "USDC",
+    "maxAgePriceSeconds": "300",
+    "maxAgeTwapSeconds": "300",
+    "maxTwapDivergenceBps": "300",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "98",
+     "upper": "105",
+     "exp": "2"
+    },
+    "scopeFeed": "3t4JZcueEzTbVP6kLxXrL3VpWx45jDer4eqysweBchNH",
+    "scopePriceChain": [
+     13,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     456,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "USDT@bonk": {
+   "reserve": "5sJpVXsfTUbMD2X8uNMhAYCp83GjcQ7S5NVRn4Ji7qx6",
+   "market": "7WQeTuLsFrZsgnHW7ddFdNfhfJAViqH4mvcFZPQ5zuQ9",
+   "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+   "decimals": 6,
+   "ltvPct": 0,
+   "liqThresholdPct": 0,
+   "status": 0,
+   "depositLimitTokens": 10000000,
+   "borrowLimitTokens": 800000,
+   "borrowLimitOutsideEG": 18446744073709.55,
+   "availableTokens": 3248.049968,
+   "borrowedTokens": 2541.31970348439,
+   "totalSupplyTokens": 5789.36967148439,
+   "marketPriceUsd": 0.99927065,
+   "depositWithdrawalCap": {
+    "cap": "10000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "8000000000000",
+    "interval": "86400"
+   },
+   "elevationGroups": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "100",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "USDT",
+    "maxAgePriceSeconds": "300",
+    "maxAgeTwapSeconds": "300",
+    "maxTwapDivergenceBps": "300",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "98",
+     "upper": "105",
+     "exp": "2"
+    },
+    "scopeFeed": "3t4JZcueEzTbVP6kLxXrL3VpWx45jDer4eqysweBchNH",
+    "scopePriceChain": [
+     16,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     457,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "FARTCOIN@fart": {
+   "reserve": "293UFbK4shi6ddaWp8rJ6ASSpstegKrztXfrR4a278KJ",
+   "market": "4UwtBqa8DDtcWV6nWFregeMVkGdfWfiYeFxoHaR2hm9c",
+   "mint": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+   "decimals": 6,
+   "ltvPct": 50,
+   "liqThresholdPct": 60,
+   "status": 0,
+   "depositLimitTokens": 20000000,
+   "borrowLimitTokens": 0,
+   "borrowLimitOutsideEG": 0,
+   "availableTokens": 173603.541235,
+   "borrowedTokens": 0,
+   "totalSupplyTokens": 173603.541235,
+   "marketPriceUsd": 0.05830509,
+   "depositWithdrawalCap": {
+    "cap": "20000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "0",
+    "interval": "0"
+   },
+   "elevationGroups": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "500",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "FARTCOIN",
+    "maxAgePriceSeconds": "120",
+    "maxAgeTwapSeconds": "120",
+    "maxTwapDivergenceBps": "2000",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "0",
+     "upper": "0",
+     "exp": "0"
+    },
+    "scopeFeed": "3NJYftD5sjVfxSnUdZ1wVML8f3aC6mp1CXCL6L7TnU8C",
+    "scopePriceChain": [
+     179,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     180,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "USDC@fart": {
+   "reserve": "F22tnLsbv66vEU2GZRc7coaqZsr8UcBbyp9V2kqWAiWK",
+   "market": "4UwtBqa8DDtcWV6nWFregeMVkGdfWfiYeFxoHaR2hm9c",
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "decimals": 6,
+   "ltvPct": 0,
+   "liqThresholdPct": 0,
+   "status": 0,
+   "depositLimitTokens": 10000000,
+   "borrowLimitTokens": 0,
+   "borrowLimitOutsideEG": 18446744073709.55,
+   "availableTokens": 19842.51874,
+   "borrowedTokens": 869.1728850119703,
+   "totalSupplyTokens": 20711.69162501197,
+   "marketPriceUsd": 0.99988468,
+   "depositWithdrawalCap": {
+    "cap": "10000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "8000000000000",
+    "interval": "86400"
+   },
+   "elevationGroups": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "100",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "USDC",
+    "maxAgePriceSeconds": "300",
+    "maxAgeTwapSeconds": "300",
+    "maxTwapDivergenceBps": "300",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "98",
+     "upper": "105",
+     "exp": "2"
+    },
+    "scopeFeed": "3t4JZcueEzTbVP6kLxXrL3VpWx45jDer4eqysweBchNH",
+    "scopePriceChain": [
+     13,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     456,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "USDT@fart": {
+   "reserve": "FCiu3ZDsyMQXEeLsa3k2P9NnaPtbX8w2RCG9aKL2dnJP",
+   "market": "4UwtBqa8DDtcWV6nWFregeMVkGdfWfiYeFxoHaR2hm9c",
+   "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+   "decimals": 6,
+   "ltvPct": 0,
+   "liqThresholdPct": 0,
+   "status": 0,
+   "depositLimitTokens": 10000000,
+   "borrowLimitTokens": 0,
+   "borrowLimitOutsideEG": 18446744073709.55,
+   "availableTokens": 13531.8785,
+   "borrowedTokens": 3411.2098080755995,
+   "totalSupplyTokens": 16943.0883080756,
+   "marketPriceUsd": 0.99927065,
+   "depositWithdrawalCap": {
+    "cap": "10000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "8000000000000",
+    "interval": "86400"
+   },
+   "elevationGroups": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "100",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "USDT",
+    "maxAgePriceSeconds": "300",
+    "maxAgeTwapSeconds": "300",
+    "maxTwapDivergenceBps": "300",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "98",
+     "upper": "105",
+     "exp": "2"
+    },
+    "scopeFeed": "3t4JZcueEzTbVP6kLxXrL3VpWx45jDer4eqysweBchNH",
+    "scopePriceChain": [
+     16,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     457,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "JUP@jup": {
+   "reserve": "Au5Bn2tzz8pQGZX2beFZhikqakTYfj5Kz7rGinCCu3Km",
+   "market": "3EZEy7vBTJ8Q9PWxKwdLVULRdsvVLT51rpBG3gH1TSJ5",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "decimals": 6,
+   "ltvPct": 40,
+   "liqThresholdPct": 50,
+   "status": 0,
+   "depositLimitTokens": 50000000,
+   "borrowLimitTokens": 0,
+   "borrowLimitOutsideEG": 0,
+   "availableTokens": 17383.652253,
+   "borrowedTokens": 0,
+   "totalSupplyTokens": 17383.652253,
+   "marketPriceUsd": 0.20315156,
+   "depositWithdrawalCap": {
+    "cap": "6000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "0",
+    "interval": "86400"
+   },
+   "elevationGroups": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "250",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "JUP",
+    "maxAgePriceSeconds": "120",
+    "maxAgeTwapSeconds": "120",
+    "maxTwapDivergenceBps": "1000",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "0",
+     "upper": "0",
+     "exp": "0"
+    },
+    "scopeFeed": "3NJYftD5sjVfxSnUdZ1wVML8f3aC6mp1CXCL6L7TnU8C",
+    "scopePriceChain": [
+     267,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     268,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "USDC@jup": {
+   "reserve": "9vUWBVRfowgwoxqdNrDq6Gqu3pUfPxEN9u7mi6639FkG",
+   "market": "3EZEy7vBTJ8Q9PWxKwdLVULRdsvVLT51rpBG3gH1TSJ5",
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "decimals": 6,
+   "ltvPct": 0,
+   "liqThresholdPct": 0,
+   "status": 0,
+   "depositLimitTokens": 5000000,
+   "borrowLimitTokens": 0,
+   "borrowLimitOutsideEG": 18446744073709.55,
+   "availableTokens": 557.279897,
+   "borrowedTokens": 229.97764247192694,
+   "totalSupplyTokens": 787.257539471927,
+   "marketPriceUsd": 0.99988468,
+   "depositWithdrawalCap": {
+    "cap": "5000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "4000000000000",
+    "interval": "86400"
+   },
+   "elevationGroups": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "100",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "USDC",
+    "maxAgePriceSeconds": "300",
+    "maxAgeTwapSeconds": "300",
+    "maxTwapDivergenceBps": "300",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "98",
+     "upper": "105",
+     "exp": "2"
+    },
+    "scopeFeed": "3t4JZcueEzTbVP6kLxXrL3VpWx45jDer4eqysweBchNH",
+    "scopePriceChain": [
+     13,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     456,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "JTO@jto": {
+   "reserve": "5VhUuzD1pAfiJzDHfzA6m9f4q2vva6jZsgCxLRadxhUg",
+   "market": "9wmqLq3n3KdQBbNfwqrF3PwcLgZ9edZ7hW5TsaC3o6uj",
+   "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+   "decimals": 9,
+   "ltvPct": 40,
+   "liqThresholdPct": 50,
+   "status": 0,
+   "depositLimitTokens": 5000000,
+   "borrowLimitTokens": 4000000,
+   "borrowLimitOutsideEG": 18446744073.709553,
+   "availableTokens": 698915.387302891,
+   "borrowedTokens": 0,
+   "totalSupplyTokens": 698915.387302891,
+   "marketPriceUsd": 0.15498669,
+   "depositWithdrawalCap": {
+    "cap": "5000000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "4000000000000000",
+    "interval": "86400"
+   },
+   "elevationGroups": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "250",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "JTO",
+    "maxAgePriceSeconds": "120",
+    "maxAgeTwapSeconds": "120",
+    "maxTwapDivergenceBps": "1000",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "0",
+     "upper": "0",
+     "exp": "0"
+    },
+    "scopeFeed": "3NJYftD5sjVfxSnUdZ1wVML8f3aC6mp1CXCL6L7TnU8C",
+    "scopePriceChain": [
+     146,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     147,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "USDG@jto": {
+   "reserve": "7hhG1B8G3XNRFZUNM8LrWRiSpAwNNyEx7hcAzpPuCGzh",
+   "market": "9wmqLq3n3KdQBbNfwqrF3PwcLgZ9edZ7hW5TsaC3o6uj",
+   "mint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+   "decimals": 6,
+   "ltvPct": 0,
+   "liqThresholdPct": 0,
+   "status": 0,
+   "depositLimitTokens": 3000000,
+   "borrowLimitTokens": 2500000,
+   "borrowLimitOutsideEG": 18446744073709.55,
+   "availableTokens": 16019.539955,
+   "borrowedTokens": 25472.43045663491,
+   "totalSupplyTokens": 41491.97041163491,
+   "marketPriceUsd": 0.99999775,
+   "depositWithdrawalCap": {
+    "cap": "3000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "2500000000000",
+    "interval": "86400"
+   },
+   "elevationGroups": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "100",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "USDG",
+    "maxAgePriceSeconds": "300",
+    "maxAgeTwapSeconds": "300",
+    "maxTwapDivergenceBps": "300",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "98",
+     "upper": "105",
+     "exp": "2"
+    },
+    "scopeFeed": "3t4JZcueEzTbVP6kLxXrL3VpWx45jDer4eqysweBchNH",
+    "scopePriceChain": [
+     25,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     459,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "USDC@jto": {
+   "reserve": "FZWgLGd8W19eoKZrmRsQPhEhAmyZCjr17NpM7HFCJqb6",
+   "market": "9wmqLq3n3KdQBbNfwqrF3PwcLgZ9edZ7hW5TsaC3o6uj",
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "decimals": 6,
+   "ltvPct": 0,
+   "liqThresholdPct": 0,
+   "status": 0,
+   "depositLimitTokens": 3000000,
+   "borrowLimitTokens": 2500000,
+   "borrowLimitOutsideEG": 18446744073709.55,
+   "availableTokens": 6438.487231,
+   "borrowedTokens": 7749.073791529509,
+   "totalSupplyTokens": 14187.56102252951,
+   "marketPriceUsd": 0.99988468,
+   "depositWithdrawalCap": {
+    "cap": "3000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "2500000000000",
+    "interval": "86400"
+   },
+   "elevationGroups": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "100",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "USDC",
+    "maxAgePriceSeconds": "300",
+    "maxAgeTwapSeconds": "300",
+    "maxTwapDivergenceBps": "300",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "98",
+     "upper": "105",
+     "exp": "2"
+    },
+    "scopeFeed": "3t4JZcueEzTbVP6kLxXrL3VpWx45jDer4eqysweBchNH",
+    "scopePriceChain": [
+     13,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     456,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "PUMP@pump": {
+   "reserve": "BQoJXkYHjA8szR6ncD3TptUzoSZXR7aeWqKwfWVehRXX",
+   "market": "J21qWrb66pvEYhk24P98JYNHamxGFDcGZB4pYuSuMCBr",
+   "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+   "decimals": 6,
+   "ltvPct": 30,
+   "liqThresholdPct": 40,
+   "status": 0,
+   "depositLimitTokens": 2000000000,
+   "borrowLimitTokens": 0,
+   "borrowLimitOutsideEG": 18446744073709.55,
+   "availableTokens": 5439291.192978,
+   "borrowedTokens": 0,
+   "totalSupplyTokens": 5439291.192978,
+   "marketPriceUsd": 0.00240882,
+   "depositWithdrawalCap": {
+    "cap": "1000000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "500000000000",
+    "interval": "86400"
+   },
+   "elevationGroups": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "500",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "PUMP",
+    "maxAgePriceSeconds": "180",
+    "maxAgeTwapSeconds": "180",
+    "maxTwapDivergenceBps": "1000",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "0",
+     "upper": "0",
+     "exp": "0"
+    },
+    "scopeFeed": "3t4JZcueEzTbVP6kLxXrL3VpWx45jDer4eqysweBchNH",
+    "scopePriceChain": [
+     499,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     500,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  },
+  "USDC@pump": {
+   "reserve": "Fw511HVZ1u77qPs3rPJDcECRiQiXdTKpCij6Kyh5ZSeG",
+   "market": "J21qWrb66pvEYhk24P98JYNHamxGFDcGZB4pYuSuMCBr",
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "decimals": 6,
+   "ltvPct": 0,
+   "liqThresholdPct": 0,
+   "status": 0,
+   "depositLimitTokens": 10000000,
+   "borrowLimitTokens": 3000000,
+   "borrowLimitOutsideEG": 18446744073709.55,
+   "availableTokens": 123.727506,
+   "borrowedTokens": 950.0172794297007,
+   "totalSupplyTokens": 1073.7447854297006,
+   "marketPriceUsd": 0.99988468,
+   "depositWithdrawalCap": {
+    "cap": "10000000000000",
+    "interval": "86400"
+   },
+   "debtWithdrawalCap": {
+    "cap": "8000000000000",
+    "interval": "86400"
+   },
+   "elevationGroups": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "borrowFactorPct": "100",
+   "utilBlockAbovePct": 0,
+   "disableCollOutsideEmode": 0,
+   "oracle": {
+    "name": "USDC",
+    "maxAgePriceSeconds": "300",
+    "maxAgeTwapSeconds": "300",
+    "maxTwapDivergenceBps": "300",
+    "blockPriceUsage": 0,
+    "heuristic": {
+     "lower": "98",
+     "upper": "105",
+     "exp": "2"
+    },
+    "scopeFeed": "3t4JZcueEzTbVP6kLxXrL3VpWx45jDer4eqysweBchNH",
+    "scopePriceChain": [
+     13,
+     65535,
+     65535,
+     65535
+    ],
+    "scopeTwapChain": [
+     456,
+     65535,
+     65535,
+     65535
+    ],
+    "pyth": "11111111111111111111111111111111",
+    "switchboard": "11111111111111111111111111111111",
+    "switchboardTwap": "11111111111111111111111111111111"
+   }
+  }
+ }
+}

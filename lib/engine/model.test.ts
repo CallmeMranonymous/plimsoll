@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
-  DEFAULT_PARAMS, Market, Pool, assess, effectivePools, loadLine, pumpSpend, rate, scenario, sellBack, sweep, tokensBought,
+  DEFAULT_PARAMS, Market, Pool, assess, effectivePools, guardK, guardMaxPriceRatio, liquidityLine, loadLine, pumpSpend, rate, scenario, sellBack, sweep, tokensBought,
 } from "./model";
 
 const pool = (over: Partial<Pool> = {}): Pool => ({ id: "p", dex: "raydium", type: "cpmm", reserveUsd: 2_000_000, fee: 0, feeSource: "default", ...over });
 const market = (over: Partial<Market> = {}): Market => ({
   protocol: "T", market: "m", symbol: "X", mint: "x", ltv: 0.5, depositCapTokens: 1_000_000, currentDepositsTokens: 0,
-  borrowableLiquidityUsd: 1e12, borrowCapUsd: null, oracleType: "spot", oracleSensitivity: 1, ...over,
+  borrowableLiquidityUsd: 1e12, borrowCapUsd: null, oracleType: "spot", oracleSensitivity: 1, twapGuardBps: null, ...over,
 });
 
 describe("constant-product formulas", () => {
@@ -113,5 +113,52 @@ describe("assess", () => {
     const a = assess(market({ oracleType: "unknown", oracleSensitivity: null }), [pool({ fee: 0.003 })], 1);
     expect(a.sensitivity).toBe(1);
     expect(a.sensitivityAssumed).toBe(true);
+  });
+});
+
+describe("TWAP guard", () => {
+  const pools = effectivePools([pool({ fee: 0.003 })], 1, 0.5);
+
+  it("accepts prices up to 1 / (1 - tol) above the TWAP", () => {
+    expect(guardMaxPriceRatio(1000)).toBeCloseTo(1 / 0.9, 12);
+    expect(guardMaxPriceRatio(null)).toBe(Infinity);
+  });
+  it("a pump past the guard borrows nothing", () => {
+    const m = market({ twapGuardBps: 1000 });
+    const sc = scenario(m, pools, 1, 1_000_000, 2, 0, 1, 1, guardMaxPriceRatio(1000));
+    expect(sc.borrow).toBe(0);
+    expect(sc.bindingLimit).toBe("oracleGuard");
+  });
+  it("the sweep tests the pump right at the guard edge", () => {
+    const m = market({ twapGuardBps: 1000 });
+    const best = sweep(m, pools, 1, 1_000_000, DEFAULT_PARAMS, 1).best!;
+    expect(best.oraclePrice).toBeLessThan(1 / 0.9);
+    expect(best.k).toBeLessThanOrEqual(guardK(1000, 1)!);
+  });
+  it("a guard never raises the worst ratio", () => {
+    const open = sweep(market(), pools, 1, 1_000_000, DEFAULT_PARAMS, 1).best!.ratio;
+    const guarded = sweep(market({ twapGuardBps: 1500 }), pools, 1, 1_000_000, DEFAULT_PARAMS, 1).best!.ratio;
+    expect(guarded).toBeLessThanOrEqual(open + 1e-9);
+  });
+  it("the TWAP-drag stress ignores the guard but pays the sustain multiplier", () => {
+    const a = assess(market({ twapGuardBps: 1000 }), [pool({ fee: 0.003 })], 1);
+    expect(a.twapStress).not.toBeNull();
+    expect(a.twapStress!.best!.k).toBeGreaterThan(guardK(1000, 1)!);
+  });
+});
+
+describe("liquidity line", () => {
+  const pools = effectivePools([pool({ fee: 0.003 })], 1, 0.5);
+  it("is the liquidity level where the worst ratio crosses the margin", () => {
+    const m = market({ ltv: 0.8, borrowableLiquidityUsd: 1 });
+    const line = liquidityLine(m, pools, 1, DEFAULT_PARAMS, 1)!;
+    expect(line).toBeGreaterThan(0);
+    const below = sweep({ ...m, borrowableLiquidityUsd: line * 0.99 }, pools, 1, 1_000_000, DEFAULT_PARAMS, 1).best!;
+    const above = sweep({ ...m, borrowableLiquidityUsd: line * 1.05 }, pools, 1, 1_000_000, DEFAULT_PARAMS, 1).best!;
+    expect(below.ratio).toBeLessThanOrEqual(0.8);
+    expect(above.ratio).toBeGreaterThan(0.8);
+  });
+  it("is null when no amount of liquidity makes the attack pay", () => {
+    expect(liquidityLine(market({ oracleSensitivity: 0 }), pools, 1, DEFAULT_PARAMS, 0)).toBeNull();
   });
 });
