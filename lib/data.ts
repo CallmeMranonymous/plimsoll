@@ -56,7 +56,9 @@ export interface LedgerRow {
   slug: string;
   symbol: string;
   market: string;
-  rating: Rating | null; // null = no pool data
+  rating: Rating | null; // null = no rating; `missing` says why
+  /** Why there is no rating: the CoinGecko request failed, or none of the pools has a curve the model can price. */
+  missing: "pool data unavailable" | "no priceable pools" | null;
   maxRatio: number | null;
   stressRatio: number | null;
 }
@@ -70,17 +72,18 @@ export async function getLedger(): Promise<{ rows: LedgerRow[]; poolsFetchedAt: 
   for (const m of SNAPSHOT.markets) {
     const p = await getPools(m.mint);
     const base = { slug: slugOf(m), symbol: m.symbol, market: m.market };
-    if (!p.ok) { rows.push({ ...base, rating: null, maxRatio: null, stressRatio: null }); continue; }
+    if (!p.ok) { rows.push({ ...base, rating: null, missing: "pool data unavailable", maxRatio: null, stressRatio: null }); continue; }
     if (!latest || p.fetchedAt > latest) latest = p.fetchedAt;
     // Only the rating is needed here: one guarded sweep at the on-chain cap (same call assess() makes).
     const eff = effectivePools(p.pools, p.priceUsd, DEFAULT_PARAMS.clmmDepthFactor);
-    if (eff.length === 0) { rows.push({ ...base, rating: null, maxRatio: null, stressRatio: null }); continue; }
+    if (eff.length === 0) { rows.push({ ...base, rating: null, missing: "no priceable pools", maxRatio: null, stressRatio: null }); continue; }
     const headroom = Math.max(0, m.depositCapTokens - m.currentDepositsTokens);
     const best = sweep(m, eff, p.priceUsd, headroom, DEFAULT_PARAMS, m.oracleSensitivity ?? 1).best;
     const finite = (x: number | undefined) => (x === undefined ? null : Number.isFinite(x) ? x : 1e9);
-    rows.push({ ...base, rating: rate(best?.ratio ?? null, DEFAULT_PARAMS.margin), maxRatio: finite(best?.ratio), stressRatio: null });
+    rows.push({ ...base, rating: rate(best?.ratio ?? null, DEFAULT_PARAMS.margin), missing: null, maxRatio: finite(best?.ratio), stressRatio: null });
   }
-  if (rows.some((r) => r.rating === null)) cacheLife("seconds");
+  // A failed fetch is retried within seconds; an unpriceable pool set is a real result and is kept like any other.
+  if (rows.some((r) => r.missing === "pool data unavailable")) cacheLife("seconds");
   else cacheLife("minutes");
   return { rows, poolsFetchedAt: latest };
 }

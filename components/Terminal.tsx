@@ -111,10 +111,11 @@ function Ledger({ rows, current }: { rows: LedgerRow[]; current: string }) {
               <span className="min-w-0">
                 <span className="block text-[14px] font-medium leading-tight">{r.symbol}</span>
                 <span className="block text-[11px] text-ink-2 truncate">{r.market}</span>
+                {r.missing && <span aria-hidden className="block text-[11px] leading-tight text-ink-2 italic truncate">{r.missing}</span>}
               </span>
               <RatioRule value={r.maxRatio} rating={r.rating} />
               <Glyph rating={r.rating} />
-              <span className="sr-only">{r.rating ? `${RATING_WORD[r.rating]}, worst ratio ${fmtRatio(r.maxRatio)} at the default ${DEFAULT_PARAMS.clmmDepthFactor.toFixed(1)}× CLMM depth` : "no pool data"}</span>
+              <span className="sr-only">{r.rating ? `${RATING_WORD[r.rating]}, worst ratio ${fmtRatio(r.maxRatio)} at the default ${DEFAULT_PARAMS.clmmDepthFactor.toFixed(1)}× CLMM depth` : `no rating: ${r.missing ?? "no pool data"}`}</span>
             </Link>
           </li>
         ))}
