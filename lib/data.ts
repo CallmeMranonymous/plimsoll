@@ -1,7 +1,7 @@
 import "server-only";
 import { cacheLife } from "next/cache";
 import snapshot from "@/data/markets.json";
-import { assess, type Market, type Pool, type Rating } from "@/lib/engine/model";
+import { DEFAULT_PARAMS, effectivePools, rate, sweep, type Market, type Pool, type Rating } from "@/lib/engine/model";
 import { fetchTokenPools } from "@/lib/coingecko/client";
 
 /** A market row as stored in data/markets.json (engine inputs plus provenance). */
@@ -35,14 +35,19 @@ export type PoolData =
   | { ok: true; mint: string; priceUsd: number; pools: Pool[]; fetchedAt: string; pagesRead: number }
   | { ok: false; mint: string; error: string; fetchedAt: string };
 
-/** Live CoinGecko pool data for one mint, cached for about a minute. Failures are returned, not thrown. */
+/**
+ * Live CoinGecko pool data for one mint. Good data is cached for about a minute; a failure is returned
+ * (not thrown) and cached only for seconds, so a retry actually refetches.
+ */
 export async function getPools(mint: string): Promise<PoolData> {
   "use cache";
-  cacheLife("minutes");
   try {
     const t = await fetchTokenPools(mint);
+    if (!Number.isFinite(t.priceUsd) || t.priceUsd <= 0) throw new Error("CoinGecko returned no usable USD price for this token");
+    cacheLife("minutes");
     return { ok: true, mint, priceUsd: t.priceUsd, pools: t.pools, fetchedAt: t.fetchedAt, pagesRead: t.pagesRead };
   } catch (e) {
+    cacheLife("seconds");
     return { ok: false, mint, error: e instanceof Error ? e.message : String(e), fetchedAt: new Date().toISOString() };
   }
 }
@@ -59,7 +64,6 @@ export interface LedgerRow {
 /** One line per market for the ledger. */
 export async function getLedger(): Promise<{ rows: LedgerRow[]; poolsFetchedAt: string | null }> {
   "use cache";
-  cacheLife("minutes");
   const rows: LedgerRow[] = [];
   let latest: string | null = null;
   // Sequential on purpose: the CoinGecko client already paginates, and this keeps bursts small.
@@ -68,9 +72,15 @@ export async function getLedger(): Promise<{ rows: LedgerRow[]; poolsFetchedAt: 
     const base = { slug: slugOf(m), symbol: m.symbol, market: m.market };
     if (!p.ok) { rows.push({ ...base, rating: null, maxRatio: null, stressRatio: null }); continue; }
     if (!latest || p.fetchedAt > latest) latest = p.fetchedAt;
-    const a = assess(m, p.pools, p.priceUsd);
+    // Only the rating is needed here: one guarded sweep at the on-chain cap (same call assess() makes).
+    const eff = effectivePools(p.pools, p.priceUsd, DEFAULT_PARAMS.clmmDepthFactor);
+    if (eff.length === 0) { rows.push({ ...base, rating: null, maxRatio: null, stressRatio: null }); continue; }
+    const headroom = Math.max(0, m.depositCapTokens - m.currentDepositsTokens);
+    const best = sweep(m, eff, p.priceUsd, headroom, DEFAULT_PARAMS, m.oracleSensitivity ?? 1).best;
     const finite = (x: number | undefined) => (x === undefined ? null : Number.isFinite(x) ? x : 1e9);
-    rows.push({ ...base, rating: a.rating, maxRatio: finite(a.spot.best?.ratio), stressRatio: finite(a.twapStress?.best?.ratio) });
+    rows.push({ ...base, rating: rate(best?.ratio ?? null, DEFAULT_PARAMS.margin), maxRatio: finite(best?.ratio), stressRatio: null });
   }
+  if (rows.some((r) => r.rating === null)) cacheLife("seconds");
+  else cacheLife("minutes");
   return { rows, poolsFetchedAt: latest };
 }

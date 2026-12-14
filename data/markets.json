@@ -1,6 +1,6 @@
 {
-  "slot": 481148944,
-  "capturedAt": "2026-12-13T20:53:45.679Z",
+  "slot": 481341724,
+  "capturedAt": "2026-12-14T08:25:13.256Z",
   "markets": [
     {
       "protocol": "Kamino Lend",
@@ -11,29 +11,29 @@
       "mint": "So11111111111111111111111111111111111111112",
       "ltv": 0.74,
       "depositCapTokens": 10000000,
-      "currentDepositsTokens": 2694251.5833611595,
-      "borrowableLiquidityUsd": 12235603.199165571,
+      "currentDepositsTokens": 2696055.290266114,
+      "borrowableLiquidityUsd": 19506188.767457426,
       "borrowCapUsd": null,
       "borrowPath": "standard",
       "borrowSide": [
         {
           "symbol": "USDC",
-          "usd": 3941705,
+          "usd": 11442405,
           "limit": "available liquidity"
         },
         {
           "symbol": "PYUSD",
-          "usd": 2966484,
+          "usd": 2862625,
           "limit": "available liquidity"
         },
         {
           "symbol": "cbBTC",
-          "usd": 2383532,
+          "usd": 2304386,
           "limit": "utilisation limit (borrow factor 1.15)"
         },
         {
           "symbol": "USDG",
-          "usd": 1278804,
+          "usd": 1309349,
           "limit": "available liquidity"
         }
       ],
@@ -42,10 +42,10 @@
       "oracleSensitivity": null,
       "oracleSensitivityNote": "Pyth aggregates publisher prices across venues; how far a Solana DEX pump moves it is not measured, so the worst case (fully DEX-driven) is assumed.",
       "twapGuardBps": 1000,
-      "priceUsdOnchain": 57.926289816314906,
+      "priceUsdOnchain": 57.67546525,
       "sourceUrl": "https://solscan.io/account/d4A2prbA2whesmvHaL88BH6Ewn5N4bTSU2Ze8P6Bc4Q",
-      "capturedAt": "2026-12-13T20:53:45.676Z",
-      "slot": 481148944,
+      "capturedAt": "2026-12-14T08:25:13.253Z",
+      "slot": 481341724,
       "captureMethod": "onchain-rpc (Kamino reserve account, decoded with @kamino-finance/klend-sdk)"
     },
     {
@@ -58,13 +58,13 @@
       "ltv": 0.5,
       "depositCapTokens": 100000000000,
       "currentDepositsTokens": 27131195496.85102,
-      "borrowableLiquidityUsd": 28202.47449232666,
+      "borrowableLiquidityUsd": 28095.204755654784,
       "borrowCapUsd": null,
       "borrowPath": "standard",
       "borrowSide": [
         {
           "symbol": "bonkSOL",
-          "usd": 22003,
+          "usd": 21896,
           "limit": "available liquidity (borrow factor 1.25)"
         },
         {
@@ -79,7 +79,7 @@
         },
         {
           "symbol": "SOL",
-          "usd": 242,
+          "usd": 241,
           "limit": "available liquidity (borrow factor 1.25)"
         }
       ],
@@ -88,10 +88,10 @@
       "oracleSensitivity": null,
       "oracleSensitivityNote": "Pyth aggregates publisher prices across venues; how far a Solana DEX pump moves it is not measured, so the worst case (fully DEX-driven) is assumed.",
       "twapGuardBps": 2000,
-      "priceUsdOnchain": 0.000001892699999999671,
+      "priceUsdOnchain": 0.0000018965999999997,
       "sourceUrl": "https://solscan.io/account/CEeGQ7SPaYd7Cdrrmom2pGjivtAyguzNkGPJUkZKZQXE",
-      "capturedAt": "2026-12-13T20:53:45.676Z",
-      "slot": 481148944,
+      "capturedAt": "2026-12-14T08:25:13.254Z",
+      "slot": 481341724,
       "captureMethod": "onchain-rpc (Kamino reserve account, decoded with @kamino-finance/klend-sdk)"
     },
     {
@@ -104,7 +104,7 @@
       "ltv": 0.4,
       "depositCapTokens": 5000000,
       "currentDepositsTokens": 698915.387302891,
-      "borrowableLiquidityUsd": 22471.627808597856,
+      "borrowableLiquidityUsd": 22471.418684985878,
       "borrowCapUsd": null,
       "borrowPath": "standard",
       "borrowSide": [
@@ -115,7 +115,7 @@
         },
         {
           "symbol": "USDC",
-          "usd": 6438,
+          "usd": 6437,
           "limit": "available liquidity"
         },
         {
@@ -129,10 +129,10 @@
       "oracleSensitivity": null,
       "oracleSensitivityNote": "Pyth aggregates publisher prices across venues; how far a Solana DEX pump moves it is not measured, so the worst case (fully DEX-driven) is assumed.",
       "twapGuardBps": 1000,
-      "priceUsdOnchain": 0.15498669,
+      "priceUsdOnchain": 0.15979129,
       "sourceUrl": "https://solscan.io/account/5VhUuzD1pAfiJzDHfzA6m9f4q2vva6jZsgCxLRadxhUg",
-      "capturedAt": "2026-12-13T20:53:45.676Z",
-      "slot": 481148944,
+      "capturedAt": "2026-12-14T08:25:13.254Z",
+      "slot": 481341724,
       "captureMethod": "onchain-rpc (Kamino reserve account, decoded with @kamino-finance/klend-sdk)"
     },
     {
@@ -145,7 +145,7 @@
       "ltv": 0.3,
       "depositCapTokens": 2000000000,
       "currentDepositsTokens": 5439291.192978,
-      "borrowableLiquidityUsd": 165.71509623961384,
+      "borrowableLiquidityUsd": 165.710466827829,
       "borrowCapUsd": null,
       "borrowPath": "standard",
       "borrowSide": [
@@ -165,10 +165,10 @@
       "oracleSensitivity": null,
       "oracleSensitivityNote": "Pyth aggregates publisher prices across venues; how far a Solana DEX pump moves it is not measured, so the worst case (fully DEX-driven) is assumed.",
       "twapGuardBps": 1000,
-      "priceUsdOnchain": 0.00240882,
+      "priceUsdOnchain": 0.0024068399999999995,
       "sourceUrl": "https://solscan.io/account/BQoJXkYHjA8szR6ncD3TptUzoSZXR7aeWqKwfWVehRXX",
-      "capturedAt": "2026-12-13T20:53:45.676Z",
-      "slot": 481148944,
+      "capturedAt": "2026-12-14T08:25:13.254Z",
+      "slot": 481341724,
       "captureMethod": "onchain-rpc (Kamino reserve account, decoded with @kamino-finance/klend-sdk)"
     },
     {
@@ -190,10 +190,10 @@
       "oracleSensitivity": null,
       "oracleSensitivityNote": "Pyth aggregates publisher prices across venues; how far a Solana DEX pump moves it is not measured, so the worst case (fully DEX-driven) is assumed.",
       "twapGuardBps": 2000,
-      "priceUsdOnchain": 0.05830509,
+      "priceUsdOnchain": 0.05897415,
       "sourceUrl": "https://solscan.io/account/293UFbK4shi6ddaWp8rJ6ASSpstegKrztXfrR4a278KJ",
-      "capturedAt": "2026-12-13T20:53:45.676Z",
-      "slot": 481148944,
+      "capturedAt": "2026-12-14T08:25:13.254Z",
+      "slot": 481341724,
       "captureMethod": "onchain-rpc (Kamino reserve account, decoded with @kamino-finance/klend-sdk)"
     },
     {
@@ -215,10 +215,10 @@
       "oracleSensitivity": null,
       "oracleSensitivityNote": "Pyth aggregates publisher prices across venues; how far a Solana DEX pump moves it is not measured, so the worst case (fully DEX-driven) is assumed.",
       "twapGuardBps": 1000,
-      "priceUsdOnchain": 0.20315156,
+      "priceUsdOnchain": 0.20126221,
       "sourceUrl": "https://solscan.io/account/Au5Bn2tzz8pQGZX2beFZhikqakTYfj5Kz7rGinCCu3Km",
-      "capturedAt": "2026-12-13T20:53:45.677Z",
-      "slot": 481148944,
+      "capturedAt": "2026-12-14T08:25:13.254Z",
+      "slot": 481341724,
       "captureMethod": "onchain-rpc (Kamino reserve account, decoded with @kamino-finance/klend-sdk)"
     },
     {
@@ -231,7 +231,7 @@
       "ltv": 0.3,
       "depositCapTokens": 1500000000000,
       "currentDepositsTokens": 95038099168.18268,
-      "borrowableLiquidityUsd": 24.541769516728003,
+      "borrowableLiquidityUsd": 24.540832403899998,
       "borrowCapUsd": null,
       "borrowPath": "standard",
       "borrowSide": [
@@ -251,10 +251,10 @@
       "oracleSensitivity": null,
       "oracleSensitivityNote": "Pyth aggregates publisher prices across venues; how far a Solana DEX pump moves it is not measured, so the worst case (fully DEX-driven) is assumed.",
       "twapGuardBps": 2000,
-      "priceUsdOnchain": 0.000001887599999999233,
+      "priceUsdOnchain": 0.0000019024999999995434,
       "sourceUrl": "https://solscan.io/account/CoFdsnQeCUyJefhKK6GQaAPT9PEx8Xcs2jejtp9jgn38",
-      "capturedAt": "2026-12-13T20:53:45.677Z",
-      "slot": 481148944,
+      "capturedAt": "2026-12-14T08:25:13.255Z",
+      "slot": 481341724,
       "captureMethod": "onchain-rpc (Kamino reserve account, decoded with @kamino-finance/klend-sdk)"
     },
     {
@@ -266,8 +266,8 @@
       "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
       "ltv": 0.3,
       "depositCapTokens": 100000000,
-      "currentDepositsTokens": 346755.95722748124,
-      "borrowableLiquidityUsd": 24.541769516728003,
+      "currentDepositsTokens": 346755.9572454219,
+      "borrowableLiquidityUsd": 24.540832403899998,
       "borrowCapUsd": null,
       "borrowPath": "standard",
       "borrowSide": [
@@ -287,10 +287,10 @@
       "oracleSensitivity": null,
       "oracleSensitivityNote": "Pyth aggregates publisher prices across venues; how far a Solana DEX pump moves it is not measured, so the worst case (fully DEX-driven) is assumed.",
       "twapGuardBps": 1500,
-      "priceUsdOnchain": 0.11338613,
+      "priceUsdOnchain": 0.11536403,
       "sourceUrl": "https://solscan.io/account/GvPEtF7MsZceLbrrjprfcKN9quJ7EW221c4H9TVuWQUo",
-      "capturedAt": "2026-12-13T20:53:45.677Z",
-      "slot": 481148944,
+      "capturedAt": "2026-12-14T08:25:13.255Z",
+      "slot": 481341724,
       "captureMethod": "onchain-rpc (Kamino reserve account, decoded with @kamino-finance/klend-sdk)"
     },
     {
@@ -303,7 +303,7 @@
       "ltv": 0.3,
       "depositCapTokens": 50000000,
       "currentDepositsTokens": 2572987.494003523,
-      "borrowableLiquidityUsd": 24.541769516728003,
+      "borrowableLiquidityUsd": 24.540832403899998,
       "borrowCapUsd": null,
       "borrowPath": "standard",
       "borrowSide": [
@@ -323,10 +323,10 @@
       "oracleSensitivity": null,
       "oracleSensitivityNote": "Pyth aggregates publisher prices across venues; how far a Solana DEX pump moves it is not measured, so the worst case (fully DEX-driven) is assumed.",
       "twapGuardBps": 2000,
-      "priceUsdOnchain": 0.02438583,
+      "priceUsdOnchain": 0.02453779,
       "sourceUrl": "https://solscan.io/account/3xSpNvuHAfyzpWxUg2kJkVHWhrBcGLL7RxkZyzecQZkw",
-      "capturedAt": "2026-12-13T20:53:45.678Z",
-      "slot": 481148944,
+      "capturedAt": "2026-12-14T08:25:13.255Z",
+      "slot": 481341724,
       "captureMethod": "onchain-rpc (Kamino reserve account, decoded with @kamino-finance/klend-sdk)"
     },
     {
@@ -359,10 +359,10 @@
       "oracleSensitivity": null,
       "oracleSensitivityNote": "Pyth aggregates publisher prices across venues; how far a Solana DEX pump moves it is not measured, so the worst case (fully DEX-driven) is assumed.",
       "twapGuardBps": 2000,
-      "priceUsdOnchain": 0.00325195,
+      "priceUsdOnchain": 0.0032447599999999993,
       "sourceUrl": "https://solscan.io/account/CZWSgQvX9UJVympc9YTLjc57RLx5EGvMT75WFtC3CUp7",
-      "capturedAt": "2026-12-13T20:53:45.678Z",
-      "slot": 481148944,
+      "capturedAt": "2026-12-14T08:25:13.256Z",
+      "slot": 481341724,
       "captureMethod": "onchain-rpc (Kamino reserve account, decoded with @kamino-finance/klend-sdk)"
     },
     {
@@ -374,8 +374,8 @@
       "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
       "ltv": 0.2,
       "depositCapTokens": 1000000,
-      "currentDepositsTokens": 29068.498417407976,
-      "borrowableLiquidityUsd": 24.541769516728003,
+      "currentDepositsTokens": 29068.51348820082,
+      "borrowableLiquidityUsd": 24.540832403899998,
       "borrowCapUsd": null,
       "borrowPath": "standard",
       "borrowSide": [
@@ -395,10 +395,10 @@
       "oracleSensitivity": null,
       "oracleSensitivityNote": "Pyth aggregates publisher prices across venues; how far a Solana DEX pump moves it is not measured, so the worst case (fully DEX-driven) is assumed.",
       "twapGuardBps": 1000,
-      "priceUsdOnchain": 0.20315156,
+      "priceUsdOnchain": 0.20126221,
       "sourceUrl": "https://solscan.io/account/3AKyRviT87dt9jP3RHpfFjxmSVNbR68Wx7UejnUyaSFH",
-      "capturedAt": "2026-12-13T20:53:45.678Z",
-      "slot": 481148944,
+      "capturedAt": "2026-12-14T08:25:13.256Z",
+      "slot": 481341724,
       "captureMethod": "onchain-rpc (Kamino reserve account, decoded with @kamino-finance/klend-sdk)"
     }
   ]

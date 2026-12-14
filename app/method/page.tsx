@@ -43,14 +43,23 @@ sell-back of L leftover tokens, split across pools by x':
         <h2 className="label mt-10">3 · Oracle and borrow</h2>
         <pre className="num text-[13px] bg-sheet border border-rule p-4 overflow-x-auto">{`oracle price  P1 = P0 · (1 + s·(k − 1))     s = oracle sensitivity, unknown → 1
 TWAP guard    rejected if |P1 − TWAP| ≥ tol·P1  →  P1/P0 < 1/(1 − tol)
-deposited     D  = min(Q0 + T, cap headroom)
+deposited     D  = min(Q0 + T, cap headroom, liquidity / (LTV·P1))   0 if the price is rejected
 borrow        B  = min(LTV·D·P1, borrowable liquidity)
+leftover      L  = Q0 + T − D, sold back into the pumped pools for R
 net capital   N  = Q0·P0 + S − R
 payoff ratio  B / N        profit = B − N`}</pre>
+        <p>
+          The attacker deposits only what is useful and sells the rest back. For each pump size the best pre-position is
+          found exactly: borrow and cost are piecewise linear in Q0 up to the point where the deposit is full, so the
+          optimum sits at a kink; beyond it, cost is convex (sell-back has diminishing returns) and a golden-section
+          search finds the interior optimum. Tests check this against an exhaustive search and against step-by-step swaps.
+        </p>
         <p>
           The rating is the worst ratio over a grid of {P.kSteps} pump sizes from {P.kMin}× to {P.kMax}× and {P.q0Steps + 1} pre-position
           sizes, skipping any scenario that needs more than ${(P.budgetUsd / 1e6).toFixed(0)}M of capital.
           Above 1.0 is <strong>over</strong> the line; above {P.margin} is <strong>at</strong> the line (inside a 20% margin); otherwise <strong>below</strong>.
+          Depositing and walking away with no pump at all scores the LTV itself, so the margin is meaningful for collateral
+          with LTV below {P.margin}; every surveyed reserve is.
         </p>
 
         <h2 className="label mt-10">4 · Lines</h2>

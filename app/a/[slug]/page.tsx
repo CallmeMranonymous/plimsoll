@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Loading, View } from "@/components/View";
 import { SNAPSHOT, marketBySlug, slugOf } from "@/lib/data";
 
@@ -10,18 +11,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/a/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const m = marketBySlug(slug);
-  return { title: m ? `${m.symbol} · ${m.market} — Plimsoll` : "Plimsoll" };
+  return { title: m ? `${m.symbol} · ${m.market} — Plimsoll` : "Not found — Plimsoll" };
 }
 
-async function Asset({ params }: { params: Promise<{ slug: string }> }) {
+export default async function Page({ params }: PageProps<"/a/[slug]">) {
+  // Resolve the slug before streaming starts, so an unknown asset gets a real 404 status.
   const { slug } = await params;
-  return <View slug={slug} />;
-}
-
-export default function Page({ params }: PageProps<"/a/[slug]">) {
+  if (!marketBySlug(slug)) notFound();
   return (
     <Suspense fallback={<Loading />}>
-      <Asset params={params} />
+      <View slug={slug} />
     </Suspense>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   DEFAULT_PARAMS, assess, effectivePools, guardK, guardMaxPriceRatio, kGrid, rate, sweep, type Rating, type Scenario,
@@ -38,9 +39,10 @@ export function Terminal({ ledger, current, market, pools, snapshot }: {
 function useNow(intervalMs = 1000): number | null {
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
-    setNow(Date.now());
-    const id = setInterval(() => setNow(Date.now()), intervalMs);
-    return () => clearInterval(id);
+    const tick = () => setNow(Date.now());
+    const first = setTimeout(tick, 0); // after mount, so server and client HTML match
+    const id = setInterval(tick, intervalMs);
+    return () => { clearTimeout(first); clearInterval(id); };
   }, [intervalMs]);
   return now;
 }
@@ -131,13 +133,18 @@ function RatioRule({ value, rating }: { value: number | null; rating: Rating | n
   );
 }
 
+function RetryButton() {
+  const router = useRouter();
+  return <button type="button" onClick={() => router.refresh()} className="underline underline-offset-2 text-[13px]">Retry</button>;
+}
+
 function PoolsError({ market, pools }: { market: MarketRow; pools: Extract<PoolData, { ok: false }> }) {
   return (
     <section className="py-6">
       <h1 className="serif text-[36px] m-0">{market.symbol} <span className="text-ink-2 text-[20px]">· {market.market}</span></h1>
       <p className="mt-4">Pool data from CoinGecko could not be loaded, so no finding is shown.</p>
       <p className="num text-[12px] text-ink-2">GET /onchain/networks/solana/tokens/{market.mint}/pools → {pools.error}</p>
-      <Link href={`?retry=${Date.now()}`} className="underline underline-offset-2 text-[13px]">Retry</Link>
+      <RetryButton />
     </section>
   );
 }
@@ -175,6 +182,18 @@ function Survey({ market, pools }: { market: MarketRow; pools: Extract<PoolData,
   const shownRating = mode === "drag" && stressRating ? stressRating : rating;
   const color = RATING_COLOR[shownRating];
   const atOnChainCap = Math.abs(cap - capNow) < sliderMax / 400;
+
+  if (!full.priced) return (
+    <article className="fade-in">
+      <p className="label m-0">{market.protocol} · {market.market}</p>
+      <h1 className="serif text-[36px] sm:text-[44px] leading-[1.1] mt-2 mb-0">{market.symbol}</h1>
+      <p className="text-[16px] max-w-[70ch] mt-3">
+        Cannot be priced: none of the {pools.pools.length} pools CoinGecko lists for this token has a curve Plimsoll can model,
+        so the cost of a pump is unknown. No finding is shown rather than a guess.
+      </p>
+      <PoolsTable pools={pools} />
+    </article>
+  );
 
   return (
     <article className="fade-in">
@@ -254,6 +273,7 @@ function Finding({ market, best, rating, mode, cap, atOnChainCap }: {
   const where = atOnChainCap ? "at its current cap" : `at a cap of ${tokens(cap)} ${market.symbol}`;
   const guard = market.twapGuardBps ? pct(market.twapGuardBps / 10_000) : null;
   if (!best) return <>No pump on {market.symbol}&rsquo;s pools fits inside the $5M capital budget, so no attack is feasible {where}.</>;
+  if (best.borrow <= 0) return <>Nothing can be borrowed against {market.symbol} {where}{market.borrowableLiquidityUsd <= 0 ? ": no reserve in this market can lend right now" : ""}, so no attack pays.</>;
   const core = `The worst attack ${where} spends ${usd(best.net)} net to borrow ${usd(best.borrow)} — a payoff ratio of ${fmtRatio(best.ratio)}.`;
   let why = "";
   if (best.bindingLimit === "liquidity") why = ` What holds it down is the borrow side: only ${usd(market.borrowableLiquidityUsd)} can be borrowed in this market right now.`;
@@ -364,7 +384,7 @@ function Conditions({ market, pools, sustain, budget }: { market: MarketRow; poo
       <h2 className="label m-0 mb-2">Conditions</h2>
       <ol type="a" className="text-[13px] text-ink-2 pl-5 m-0 space-y-1.5 max-w-[90ch]">
         <li>Net capital lost = pre-position + pump spend − proceeds from selling leftover tokens back into the pumped pools. Scenarios needing more than {usd(budget, 0)} of capital are skipped.</li>
-        <li>Liquidity line: the borrowable liquidity in this market above which the tested cap stops being safe (worst ratio over 0.8). It tells you how much new lending would turn the current cap unsafe.</li>
+        <li>Liquidity line: the borrowable liquidity in this market above which the on-chain cap stops being safe (worst ratio over 0.8). It tells you how much new lending would turn the current cap unsafe.</li>
         <li>TWAP drag is a stress, not the rating: it assumes the attacker holds the pump long enough for the TWAP to follow, at {sustain}× the pump spend. The multiplier is an assumption, not a measurement.</li>
         <li>CoinGecko reports one combined reserve per pool. Concentrated-liquidity pools are counted at the chosen share of that reserve; cpmm pools in full; bonding curves and unknown DEXes ({pools.pools.filter((p) => p.type === "excluded").length} pools) are excluded.</li>
         <li>{market.oracleSensitivityNote}</li>

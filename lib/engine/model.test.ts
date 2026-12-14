@@ -168,10 +168,19 @@ describe("monotonic in the cap", () => {
     const pools = effectivePools([pool({ fee: 0.003, reserveUsd: 400_000 })], 1, 0.5);
     const m = market({ ltv: 0.4, borrowableLiquidityUsd: 20_000, twapGuardBps: 1000 });
     let prev = -1;
-    for (const h of [1e5, 3e5, 1e6, 3e6, 1e7, 3e7]) {
-      const r = sweep(m, pools, 1, h, DEFAULT_PARAMS, 1).best?.ratio ?? 0;
+    for (const mm of [m, market({ ltv: 0.75, borrowableLiquidityUsd: 400_000 })]) { prev = -1;
+    for (const h of [1e3, 1e4, 1e5, 3e5, 1e6, 3e6, 1e7, 3e7, 1e8]) {
+      const r = sweep(mm, pools, 1, h, DEFAULT_PARAMS, 1).best?.ratio ?? 0;
       expect(r).toBeGreaterThanOrEqual(prev - 1e-9);
       prev = r;
-    }
+    } }
+  });
+});
+
+describe("unpriceable assets", () => {
+  it("with no usable pool, nothing is priced (a pump is never free)", () => {
+    const a = assess(market(), [pool({ type: "excluded" })], 1);
+    expect(a.priced).toBe(false);
+    expect(a.spot.best).toBeNull();
   });
 });

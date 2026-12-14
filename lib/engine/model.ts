@@ -135,14 +135,20 @@ export function scenario(
 ): Scenario {
   const S = pumpSpend(pools, k) * spendMultiplier;
   const T = tokensBought(pools, k);
-  const D = Math.min(q0 + T, headroom);
-  const L = q0 + T - D;
   const P1 = oraclePrice(p0, k, sensitivity);
   const rejected = P1 / p0 >= guardRatio;
-  const byLtv = rejected ? 0 : m.ltv * D * P1;
   const cap = m.borrowCapUsd ?? Infinity;
-  const borrow = Math.max(0, Math.min(byLtv, m.borrowableLiquidityUsd, cap));
-  const bindingLimit = rejected ? "oracleGuard" : borrow === byLtv ? "ltv" : borrow === m.borrowableLiquidityUsd ? "liquidity" : "borrowCap";
+  // The attacker deposits only what is useful: no more than the cap headroom, no more than is needed to
+  // borrow everything available, and nothing if the price would be rejected. The rest is sold back
+  // into the pumped pools.
+  const limitUsd = Math.min(m.borrowableLiquidityUsd, cap);
+  const needed = m.ltv > 0 && P1 > 0 ? limitUsd / (m.ltv * P1) : 0;
+  const D = rejected ? 0 : Math.max(0, Math.min(q0 + T, headroom, needed));
+  const L = q0 + T - D;
+  const byLtv = rejected ? 0 : m.ltv * D * P1;
+  const borrow = Math.max(0, Math.min(byLtv, limitUsd));
+  const bindingLimit = rejected ? "oracleGuard"
+    : borrow >= limitUsd * (1 - 1e-9) ? (m.borrowableLiquidityUsd <= cap ? "liquidity" : "borrowCap") : "ltv";
   const R = sellBack(pools, k, L);
   const cost = q0 * p0 + S;
   const net = cost - R;
@@ -177,6 +183,8 @@ export function sweep(
 ): Sweep {
   const curve: (Scenario | null)[] = [];
   let best: Scenario | null = null, noPre: Scenario | null = null;
+  // Without a measurable pool the pump cost is unknown, not zero: price nothing rather than a free pump.
+  if (pools.length === 0) return { curve, best, noPrePosition: noPre };
   const guardRatio = guarded ? guardMaxPriceRatio(m.twapGuardBps) : Infinity;
   const gk = guarded ? guardK(m.twapGuardBps, sensitivity) : null;
   for (const k of kGrid(params, [...(gk ? [gk] : []), ...extraK])) {
@@ -186,6 +194,27 @@ export function sweep(
       if (sc.cost > params.budgetUsd) continue;
       if (j === 0 && (!noPre || sc.ratio > noPre.ratio)) noPre = sc;
       if (!top || sc.ratio > top.ratio) top = sc;
+    }
+    // Once the useful deposit is full, extra pre-position is sold back into the pumped pools. There the
+    // borrow is fixed and net capital is convex in q0 (sell-back has diminishing returns), so the ratio is
+    // unimodal: golden-section search finds its interior maximum, which no fixed candidate would hit.
+    const P1 = oraclePrice(p0, k, sensitivity);
+    if (P1 / p0 < guardRatio && m.ltv > 0) {
+      const limitUsd = Math.min(m.borrowableLiquidityUsd, m.borrowCapUsd ?? Infinity);
+      const dCap = Math.min(headroom, limitUsd / (m.ltv * P1));
+      const lo = Math.max(0, dCap - tokensBought(pools, k));
+      const hi = (params.budgetUsd - pumpSpend(pools, k) * spendMultiplier) / p0;
+      if (hi > lo) {
+        const f = (q: number) => scenario(m, pools, p0, headroom, k, q, sensitivity, spendMultiplier, guardRatio);
+        const g = (Math.sqrt(5) - 1) / 2;
+        let a = lo, b = hi, c = b - g * (b - a), d = a + g * (b - a), fc = f(c).ratio, fd = f(d).ratio;
+        for (let i = 0; i < 40; i++) {
+          if (fc > fd) { b = d; d = c; fd = fc; c = b - g * (b - a); fc = f(c).ratio; }
+          else { a = c; c = d; fc = fd; d = a + g * (b - a); fd = f(d).ratio; }
+        }
+        const sc = f((a + b) / 2);
+        if (sc.cost <= params.budgetUsd && (!top || sc.ratio > top.ratio)) top = sc;
+      }
     }
     curve.push(top);
     if (top && (!best || top.ratio > best.ratio)) best = top;
@@ -203,7 +232,7 @@ export function loadLine(m: Market, pools: EffPool[], p0: number, params: Params
   const ok = (h: number) => { const b = sweep(m, pools, p0, h, params, sensitivity).best; return !b || b.ratio <= params.margin; };
   if (ok(maxHeadroom)) return m.currentDepositsTokens + maxHeadroom;
   let lo = 0, hi = maxHeadroom;
-  for (let i = 0; i < 40 && hi - lo > Math.max(1e-6, maxHeadroom * 1e-6); i++) {
+  for (let i = 0; i < 60 && hi - lo > Math.max(1e-9, lo * 1e-4, maxHeadroom * 1e-12); i++) {
     const mid = (lo + hi) / 2;
     if (ok(mid)) lo = mid; else hi = mid;
   }
@@ -234,6 +263,8 @@ export function liquidityLine(
 }
 
 export interface Assessment {
+  /** false when no pool could be modelled: the attack cannot be priced and rating must not be shown. */
+  priced: boolean;
   rating: Rating;
   sensitivity: number;
   sensitivityAssumed: boolean;
@@ -275,7 +306,7 @@ export function assess(m: Market, rawPools: Pool[], p0: number, params: Params =
     return { depth, maxRatio: r, rating: rate(r, params.margin) };
   });
   return {
-    rating, sensitivity: s, sensitivityAssumed, spot, twapStress, loadLineTokens: line, loadLineBounded, capIsLever, liquidityLineUsd: liqLine, twapStressLiquidityLineUsd: stressLiqLine,
+    priced: pools.length > 0, rating, sensitivity: s, sensitivityAssumed, spot, twapStress, loadLineTokens: line, loadLineBounded, capIsLever, liquidityLineUsd: liqLine, twapStressLiquidityLineUsd: stressLiqLine,
     clmmScenarios, ratingStableAcrossDepth: clmmScenarios.every((c) => c.rating === rating),
     poolsUsed: pools.length, poolsExcluded: rawPools.length - pools.length,
   };

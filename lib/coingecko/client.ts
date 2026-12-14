@@ -62,12 +62,14 @@ export async function fetchTokenPools(mint: string, maxPages = 10): Promise<Toke
     for (const r of body.data) fees.set(r.attributes.address, r.attributes.pool_fee_percentage ?? null);
   }
   const tokenId = `solana_${mint}`;
-  let priceUsd = NaN;
+  // Reference price: the token's price in its deepest pool (CoinGecko's list order is not by depth).
+  let priceUsd = NaN, priceDepth = -1;
   const pools: Pool[] = records.map((r) => {
     const a = r.attributes, dex = r.relationships.dex.data.id;
     const isBase = r.relationships.base_token.data.id === tokenId;
     const price = Number(isBase ? a.base_token_price_usd : a.quote_token_price_usd);
-    if (!Number.isFinite(priceUsd) && Number.isFinite(price)) priceUsd = price;
+    const depth = Number(a.reserve_in_usd ?? 0);
+    if (Number.isFinite(price) && price > 0 && depth > priceDepth) { priceUsd = price; priceDepth = depth; }
     return { id: a.address, dex, type: poolType(dex), reserveUsd: Number(a.reserve_in_usd ?? 0), ...resolveFee(dex, fees.get(a.address), a.name) };
   });
   return { mint, priceUsd, pools, fetchedAt: new Date().toISOString(), pagesRead: pages };
