@@ -20,6 +20,9 @@ export function Terminal({ ledger, current, market, pools, snapshot }: {
   return (
     <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
       <Masthead pools={pools} snapshot={snapshot} />
+      <p className="serif text-[17px] sm:text-[19px] leading-snug m-0 pt-4 pb-3 lg:pt-5 border-b border-rule">
+        <span className="block max-w-[80ch]">Could someone pump a token&rsquo;s price and borrow more than it cost them? Plimsoll checks each Kamino market it surveys.</span>
+      </p>
       <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[280px_minmax(0,1fr)] gap-x-8">
         <Ledger rows={ledger} current={current} />
         <main className="min-w-0 py-5 lg:py-6">
